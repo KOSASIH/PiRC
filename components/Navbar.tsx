@@ -24,6 +24,7 @@ export function Navbar() {
     { href: '/autonomous-banking', label: 'Banking' },
     { href: '/pirc-protocols', label: 'PiRC 1-50' },
     { href: '/audit-mainnet', label: 'Audit & Mainnet' },
+    { href: '/faq', label: 'FAQ' },
   ];
 
   return (

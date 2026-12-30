@@ -294,6 +294,13 @@ export default function WhitepaperPage() {
             <span>View Audit Page</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
+          <Link
+            href="/faq"
+            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-400/45 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors whitespace-nowrap"
+          >
+            <span>Questions? Read the FAQ</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </div>

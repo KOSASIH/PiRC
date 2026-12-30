@@ -50,6 +50,12 @@ export function Footer() {
           >
             Audit &amp; Mainnet Readiness
           </Link>
+          <Link
+            href="/faq"
+            className="min-h-[48px] inline-flex items-center text-gray-400 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0"
+          >
+            FAQ
+          </Link>
           {Object.keys(MODAL_COPY).map((label) => (
             <button
               key={label}
