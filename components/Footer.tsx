@@ -101,6 +101,12 @@ export function Footer() {
           >
             {t('footer.contact')}
           </button>
+          <Link
+            href="/admin-demo"
+            className="min-h-[48px] inline-flex items-center text-gray-400 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0"
+          >
+            {t('footer.adminDemo')}
+          </Link>
         </div>
       </div>
 

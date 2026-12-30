@@ -3,14 +3,17 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Moon, Sun } from 'lucide-react';
 import { useEcosystem } from '@/lib/ecosystem-context';
 import { useLanguage } from '@/lib/language-context';
+import { useTheme } from '@/lib/theme-context';
 import { ASSET_RATES_USD } from '@/lib/data';
 
 export function Navbar() {
   const pathname = usePathname();
   const { authMode, username, loginWithPi, piScore, balances } = useEcosystem();
   const { lang, setLang, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
 
   const demoTotalUsd =
     balances.PI * ASSET_RATES_USD.PI +
@@ -79,7 +82,23 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            }
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg border border-amber-500/35 bg-[#0D1017] text-amber-300 hover:bg-amber-500/15 transition-colors shrink-0"
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-4 h-4" />
+            ) : (
+              <Moon className="w-4 h-4" />
+            )}
+          </button>
+
           <div
             role="group"
             aria-label="Language selector"
@@ -89,6 +108,7 @@ export function Navbar() {
               type="button"
               onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
+              aria-label="Switch language to English"
               className={`min-h-[32px] rounded-md px-2 py-1 transition-colors ${
                 lang === 'en'
                   ? 'bg-amber-500 text-black'
@@ -101,6 +121,7 @@ export function Navbar() {
               type="button"
               onClick={() => setLang('id')}
               aria-pressed={lang === 'id'}
+              aria-label="Switch language to Indonesian"
               className={`min-h-[32px] rounded-md px-2 py-1 transition-colors ${
                 lang === 'id'
                   ? 'bg-amber-500 text-black'

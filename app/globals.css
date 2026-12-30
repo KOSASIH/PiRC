@@ -24,6 +24,291 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* =====================================================================
+   Light Mode — Soft warm white canvas, crisp white cards, near-black text,
+   darkened readable gold/green/red accents, zero image inversion.
+   Dark mode (default) remains completely unchanged.
+   ===================================================================== */
+html.light {
+  color-scheme: light;
+  --bg-canvas: #faf8f3;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3efe6;
+  --border-subtle: rgba(180, 128, 12, 0.28);
+  --gold-primary: #a16207;
+  --gold-bright: #92400e;
+}
+
+html.light,
+html.light body {
+  background-color: #faf8f3;
+  color: #111827;
+}
+
+/* Base surfaces */
+html.light .bg-\[\#090B10\],
+html.light .bg-\[\#090B10\]\/95,
+html.light .bg-\[\#0D1017\] {
+  background-color: #f5f2ea !important;
+}
+
+html.light header.bg-\[\#090B10\]\/95,
+html.light nav.bg-\[\#090B10\]\/95 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+html.light footer.bg-\[\#090B10\] {
+  background-color: #f3efe6 !important;
+}
+
+html.light .bg-\[\#11151E\],
+html.light .bg-\[\#11151E\]\/90 {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+html.light .bg-\[\#171C28\] {
+  background-color: #f4f1ea !important;
+}
+
+/* Safety top banner */
+html.light .bg-\[\#17130A\] {
+  background-color: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+
+/* Hero & featured dark gradients -> soft warm cream/white cards */
+html.light .bg-gradient-to-br.from-\[\#11151E\],
+html.light .bg-gradient-to-br.from-\[\#1B1508\],
+html.light .bg-gradient-to-b.from-\[\#231A09\] {
+  background-image: linear-gradient(135deg, #fffdf7 0%, #ffffff 55%, #fef6e4 100%) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* Borders */
+html.light .border-white\/5,
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/25 {
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html.light .divide-white\/10 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html.light .border-amber-500\/15,
+html.light .border-amber-500\/20,
+html.light .border-amber-500\/25,
+html.light .border-amber-500\/30,
+html.light .border-amber-400\/25,
+html.light .border-amber-400\/30,
+html.light .border-amber-400\/35,
+html.light .border-amber-400\/40,
+html.light .border-amber-400\/45,
+html.light .border-amber-400\/50 {
+  border-color: rgba(180, 128, 12, 0.45) !important;
+}
+
+/* Primary & secondary text */
+html.light .text-white,
+html.light .text-gray-100 {
+  color: #111827 !important;
+}
+
+html.light .text-gray-200 {
+  color: #1f2937 !important;
+}
+
+html.light .text-gray-300 {
+  color: #374151 !important;
+}
+
+html.light .text-gray-400 {
+  color: #4b5563 !important;
+}
+
+html.light .text-gray-500,
+html.light .text-gray-600 {
+  color: #6b7280 !important;
+}
+
+/* Darkened gold accent for crisp readability on light backgrounds */
+html.light .text-amber-100,
+html.light .text-amber-200,
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #92400e !important;
+}
+
+html.light .text-amber-200\/80,
+html.light .text-amber-300\/80,
+html.light .text-amber-300\/90 {
+  color: #a16207 !important;
+}
+
+html.light .text-amber-600 {
+  color: #9a3412 !important;
+}
+
+/* Solid amber & emerald CTA buttons stay high-contrast dark text */
+html.light .bg-amber-500 {
+  background-color: #d97706 !important;
+  color: #ffffff !important;
+}
+html.light .bg-amber-500:hover {
+  background-color: #b45309 !important;
+}
+html.light .bg-amber-500 .text-black,
+html.light .bg-amber-500.text-black {
+  color: #ffffff !important;
+}
+
+html.light .bg-emerald-500 {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+html.light .bg-emerald-500:hover {
+  background-color: #047857 !important;
+}
+
+/* Tinted status surfaces & badges */
+html.light .bg-amber-500\/10,
+html.light .bg-amber-500\/15,
+html.light .bg-amber-500\/20,
+html.light .bg-amber-500\/25 {
+  background-color: #fef3c7 !important;
+}
+
+html.light .bg-emerald-500\/10,
+html.light .bg-emerald-500\/15 {
+  background-color: #d1fae5 !important;
+}
+
+html.light .text-emerald-200,
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #065f46 !important;
+}
+
+html.light .border-emerald-400\/30,
+html.light .border-emerald-400\/40,
+html.light .border-emerald-400\/50,
+html.light .border-emerald-500\/30,
+html.light .border-emerald-500\/35 {
+  border-color: #059669 !important;
+}
+
+html.light .bg-red-500\/10,
+html.light .bg-red-500\/15 {
+  background-color: #fee2e2 !important;
+}
+
+html.light .text-red-200,
+html.light .text-red-300,
+html.light .text-red-400 {
+  color: #991b1b !important;
+}
+
+html.light .border-red-500\/30,
+html.light .border-red-500\/35,
+html.light .border-red-500\/40,
+html.light .border-red-500\/50,
+html.light .border-red-500\/60 {
+  border-color: #dc2626 !important;
+}
+
+/* Chat bubbles in /ai */
+html.light .bg-blue-600\/25 {
+  background-color: #dbeafe !important;
+  border-color: #3b82f6 !important;
+}
+html.light .text-blue-100 {
+  color: #1e3a8a !important;
+}
+
+html.light .bg-purple-600\/25 {
+  background-color: #f3e8ff !important;
+  border-color: #9333ea !important;
+}
+html.light .text-purple-100,
+html.light .text-purple-300 {
+  color: #581c87 !important;
+}
+
+/* Slate podium rank 2 */
+html.light .text-slate-200,
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+html.light .border-slate-300\/35 {
+  border-color: #94a3b8 !important;
+}
+
+/* Progress bar tracks & subtle chip fills */
+html.light .bg-white\/5,
+html.light .bg-white\/10 {
+  background-color: #e5e7eb !important;
+}
+
+/* Keep form controls crisp */
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-color: #cbd5e1 !important;
+}
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Keep photo overlays on RWA cards legible over dark scrims */
+html.light .relative > .bg-gradient-to-t ~ .absolute .text-white {
+  color: #ffffff !important;
+}
+html.light .relative > .bg-gradient-to-t ~ .absolute .text-amber-300 {
+  color: #fde68a !important;
+}
+html.light .relative > .bg-gradient-to-t ~ .absolute .text-emerald-400 {
+  color: #6ee7b7 !important;
+}
+
+/* Keep RWA modal gradient showcase readable */
+html.light .bg-gradient-to-br.from-amber-500\/35,
+html.light .bg-gradient-to-br.from-yellow-500\/40,
+html.light .bg-gradient-to-br.from-emerald-500\/35,
+html.light .bg-gradient-to-br.from-rose-500\/35 {
+  background-image: linear-gradient(135deg, #1f2937 0%, #111827 100%) !important;
+}
+html.light .bg-gradient-to-br.from-amber-500\/35 .text-white,
+html.light .bg-gradient-to-br.from-yellow-500\/40 .text-white,
+html.light .bg-gradient-to-br.from-emerald-500\/35 .text-white,
+html.light .bg-gradient-to-br.from-rose-500\/35 .text-white {
+  color: #ffffff !important;
+}
+html.light .bg-gradient-to-br.from-amber-500\/35 .text-gray-300,
+html.light .bg-gradient-to-br.from-yellow-500\/40 .text-gray-300,
+html.light .bg-gradient-to-br.from-emerald-500\/35 .text-gray-300,
+html.light .bg-gradient-to-br.from-rose-500\/35 .text-gray-300 {
+  color: #e5e7eb !important;
+}
+html.light .bg-gradient-to-br.from-amber-500\/35 .text-amber-300,
+html.light .bg-gradient-to-br.from-yellow-500\/40 .text-amber-300,
+html.light .bg-gradient-to-br.from-emerald-500\/35 .text-amber-300,
+html.light .bg-gradient-to-br.from-rose-500\/35 .text-amber-300 {
+  color: #fde68a !important;
+}
+html.light .bg-gradient-to-br.from-amber-500\/35 .text-emerald-300,
+html.light .bg-gradient-to-br.from-yellow-500\/40 .text-emerald-300,
+html.light .bg-gradient-to-br.from-emerald-500\/35 .text-emerald-300,
+html.light .bg-gradient-to-br.from-rose-500\/35 .text-emerald-300 {
+  color: #6ee7b7 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
