@@ -1,17 +1,16 @@
 {
   "/page": "app/page.js",
   "/wallet/page": "app/wallet/page.js",
-  "/profile/page": "app/profile/page.js",
   "/rwa/page": "app/rwa/page.js",
+  "/profile/page": "app/profile/page.js",
   "/ai/page": "app/ai/page.js",
-  "/sitemap.xml/[[...__metadata_id__]]/route": "app/sitemap.xml/[[...__metadata_id__]]/route.js",
-  "/api/audit/route": "app/api/audit/route.js",
-  "/pirc-protocols/page": "app/pirc-protocols/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
   "/audit/page": "app/audit/page.js",
+  "/pirc-protocols/page": "app/pirc-protocols/page.js",
   "/faq/page": "app/faq/page.js",
-  "/mainnet-ready/page": "app/mainnet-ready/page.js",
   "/leaderboard/page": "app/leaderboard/page.js",
-  "/admin-demo/page": "app/admin-demo/page.js",
   "/staking/page": "app/staking/page.js",
-  "/whitepaper/page": "app/whitepaper/page.js"
+  "/whitepaper/page": "app/whitepaper/page.js",
+  "/mainnet-ready/page": "app/mainnet-ready/page.js",
+  "/admin-demo/page": "app/admin-demo/page.js"
 }

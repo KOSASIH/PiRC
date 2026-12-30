@@ -60,7 +60,7 @@ export function AIBankerChat() {
             <button
               onClick={() => setOpen(false)}
               aria-label="Close AI Banker"
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-gray-400 hover:text-white"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-gray-400 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>
@@ -72,7 +72,7 @@ export function AIBankerChat() {
                 const res = sendPi('@pioneer_contact', 10);
                 pushAi(res.message);
               }}
-              className="min-h-[42px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+              className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
             >
               Send 10 Pi
             </button>
@@ -82,7 +82,7 @@ export function AIBankerChat() {
                   `Balances: ${balances.PI.toLocaleString('en-US')} PI · ${balances.USDT.toLocaleString('en-US')} USDT · ${balances.BTC} BTC · ${balances.ETH} ETH · ${balances.GOLD} GOLD`
                 )
               }
-              className="min-h-[42px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+              className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
             >
               Check Balance
             </button>
@@ -91,7 +91,7 @@ export function AIBankerChat() {
                 const res = claimDailyUbi();
                 pushAi(res.message);
               }}
-              className="min-h-[42px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+              className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
             >
               Claim Daily UBI
             </button>
@@ -100,7 +100,7 @@ export function AIBankerChat() {
                 const res = mintStablecoin('PiUSD', 50);
                 pushAi(res.message);
               }}
-              className="min-h-[42px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+              className="min-h-[44px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
             >
               Mint 50 PiUSD
             </button>

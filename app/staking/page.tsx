@@ -481,7 +481,7 @@ export default function StakingPage() {
                   <button
                     type="button"
                     onClick={() => handleCancelLock(lock.id)}
-                    className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-200 hover:bg-red-500/20 transition-colors whitespace-nowrap shrink-0"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-200 hover:bg-red-500/20 transition-colors whitespace-nowrap shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>{t('stk.cancelLock')}</span>
@@ -579,7 +579,7 @@ export default function StakingPage() {
                 type="button"
                 onClick={() => setConfirmOpen(false)}
                 aria-label={t('btn.close')}
-                className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#090B10] text-gray-300 hover:text-white"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#090B10] text-gray-300 hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>

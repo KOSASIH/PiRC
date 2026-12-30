@@ -210,7 +210,7 @@ export default function PircProtocolsPage() {
               <button
                 key={opt}
                 onClick={() => handleFilterChange(opt)}
-                className={`min-h-[40px] whitespace-nowrap shrink-0 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] whitespace-nowrap shrink-0 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
                   filter === opt
                     ? 'border-amber-400 bg-amber-500 text-black'
                     : 'border-white/10 bg-[#171C28] text-gray-300 hover:border-amber-400/40 hover:text-white'
@@ -227,7 +227,7 @@ export default function PircProtocolsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search PiRC by number or title..."
-              className="w-full min-h-[40px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-xs text-white placeholder:text-gray-500"
+              className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-xs text-white placeholder:text-gray-500"
             />
           </div>
         </div>
@@ -248,7 +248,7 @@ export default function PircProtocolsPage() {
                     setSelected(nextList[0].num);
                   }
                 }}
-                className={`min-h-[36px] whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   categoryFilter === cat
                     ? 'border-amber-400 bg-amber-500/20 text-amber-200'
                     : 'border-white/10 bg-[#090B10] text-gray-300 hover:border-amber-400/40 hover:text-white'
@@ -448,7 +448,7 @@ export default function PircProtocolsPage() {
               <div className="flex items-center gap-2 border-b border-white/10 pb-3">
                 <button
                   onClick={() => setModeTab('demo')}
-                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modeTab === 'demo'
                       ? 'bg-amber-500 text-black'
                       : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -459,7 +459,7 @@ export default function PircProtocolsPage() {
                 <span className="text-gray-600" aria-hidden="true">|</span>
                 <button
                   onClick={() => setModeTab('testnet')}
-                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modeTab === 'testnet'
                       ? 'bg-amber-500 text-black'
                       : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -523,7 +523,7 @@ export default function PircProtocolsPage() {
               <div className="flex items-center gap-2 border-b border-white/10 pb-3">
                 <button
                   onClick={() => setModeTab('demo')}
-                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modeTab === 'demo'
                       ? 'bg-amber-500 text-black'
                       : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -534,7 +534,7 @@ export default function PircProtocolsPage() {
                 <span className="text-gray-600" aria-hidden="true">|</span>
                 <button
                   onClick={() => setModeTab('testnet')}
-                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modeTab === 'testnet'
                       ? 'bg-amber-500 text-black'
                       : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -601,7 +601,7 @@ export default function PircProtocolsPage() {
               <div className="flex items-center gap-2 border-b border-white/10 pb-3">
                 <button
                   onClick={() => setModeTab('demo')}
-                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modeTab === 'demo'
                       ? 'bg-amber-500 text-black'
                       : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -612,7 +612,7 @@ export default function PircProtocolsPage() {
                 <span className="text-gray-600" aria-hidden="true">|</span>
                 <button
                   onClick={() => setModeTab('testnet')}
-                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modeTab === 'testnet'
                       ? 'bg-amber-500 text-black'
                       : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -679,7 +679,7 @@ export default function PircProtocolsPage() {
               <div className="flex items-center gap-2 border-b border-white/10 pb-3">
                 <button
                   onClick={() => setModeTab('demo')}
-                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modeTab === 'demo'
                       ? 'bg-amber-500 text-black'
                       : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -690,7 +690,7 @@ export default function PircProtocolsPage() {
                 <span className="text-gray-600" aria-hidden="true">|</span>
                 <button
                   onClick={() => setModeTab('testnet')}
-                  className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
                     modeTab === 'testnet'
                       ? 'bg-amber-500 text-black'
                       : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -837,7 +837,7 @@ export default function PircProtocolsPage() {
                 type="button"
                 onClick={() => setModalSpec(null)}
                 aria-label="Close detail modal"
-                className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#090B10] text-gray-300 hover:border-amber-400/50 hover:text-white transition-colors shrink-0"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#090B10] text-gray-300 hover:border-amber-400/50 hover:text-white transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>

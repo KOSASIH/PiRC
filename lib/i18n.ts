@@ -339,6 +339,12 @@ export const TRANSLATIONS: Record<Locale, Dict> = {
     'mr.copyBtn': 'Copy Submission Summary',
     'mr.copied': 'Copied',
     'mr.copyFallback': 'Clipboard blocked in this view. Select the summary text above and copy manually.',
+
+    // Custom 404 Page
+    'nf.message': 'This page does not exist. Genesis Eternal 1-50 still does.',
+    'nf.home': 'Home',
+    'nf.protocols': 'All 50 Protocols',
+    'nf.faq': 'FAQ',
   },
   id: {
     // Safety & Badges
@@ -676,6 +682,12 @@ export const TRANSLATIONS: Record<Locale, Dict> = {
     'mr.copyBtn': 'Salin Ringkasan Pengajuan',
     'mr.copied': 'Disalin',
     'mr.copyFallback': 'Clipboard diblokir pada tampilan ini. Pilih teks ringkasan di atas lalu salin secara manual.',
+
+    // Custom 404 Page
+    'nf.message': 'Halaman ini tidak ada. Genesis Eternal 1-50 tetap ada.',
+    'nf.home': 'Beranda',
+    'nf.protocols': 'Semua 50 Protokol',
+    'nf.faq': 'FAQ',
   },
 };
 

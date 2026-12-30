@@ -249,8 +249,18 @@ html.light .border-slate-300\/35 {
 
 /* Progress bar tracks & subtle chip fills */
 html.light .bg-white\/5,
-html.light .bg-white\/10 {
+html.light .bg-white\/10,
+html.light .bg-gray-800 {
   background-color: #e5e7eb !important;
+}
+
+/* Keep light-mode contrast on floating chat & dark badge backgrounds */
+html.light .bg-\[\#11151E\] .text-amber-100,
+html.light .bg-amber-500\/20 .text-amber-100 {
+  color: #78350f !important;
+}
+html.light .bg-black\/40 {
+  background-color: rgba(17, 24, 39, 0.72) !important;
 }
 
 /* Keep form controls crisp */

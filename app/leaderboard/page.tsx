@@ -268,7 +268,7 @@ export default function LeaderboardPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('lb.searchPlaceholder')}
                 aria-label={t('lb.searchPlaceholder')}
-                className="w-full min-h-[42px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-sm text-white placeholder:text-gray-500 focus:border-amber-400/60 focus:outline-none"
+                className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-sm text-white placeholder:text-gray-500 focus:border-amber-400/60 focus:outline-none"
               />
             </div>
 
@@ -278,7 +278,7 @@ export default function LeaderboardPage() {
                   key={tf}
                   type="button"
                   onClick={() => setTierFilter(tf)}
-                  className={`min-h-[42px] rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
                     tierFilter === tf
                       ? 'border-amber-400 bg-amber-500 text-black'
                       : 'border-white/10 bg-[#090B10] text-gray-300 hover:border-amber-400/40 hover:text-white'

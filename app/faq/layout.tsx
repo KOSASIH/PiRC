@@ -3,22 +3,34 @@ import type { Metadata } from 'next';
 const title = 'FAQ & Contact | KOSASIH PiRC';
 const description =
   'Frequently asked questions about KOSASIH PiRC, an independent protocol proposal layer for Pi Network. Testnet demo only, not affiliated with Pi Core Team.';
+const ogTitle = 'KOSASIH PiRC - Genesis Eternal 1-50';
+const ogDescription =
+  'Independent community proposal. 50 frozen protocols. Build 50/50 PASS. Audit 6/6 Hash Verified. Testnet demo only. Prepared, not submitted yet.';
+const siteUrl = 'https://pi-rc-eight.vercel.app';
 
 export const metadata: Metadata = {
   title,
   description,
   openGraph: {
-    title,
-    description,
+    title: ogTitle,
+    description: ogDescription,
+    url: siteUrl,
     type: 'website',
     siteName: 'KOSASIH PiRC',
-    images: ['/pwa-512x512.png'],
+    images: [
+      {
+        url: 'https://pi-rc-eight.vercel.app/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'KOSASIH PiRC - Everything prepared. Nothing claimed.',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title,
-    description,
-    images: ['/pwa-512x512.png'],
+    title: ogTitle,
+    description: ogDescription,
+    images: ['https://pi-rc-eight.vercel.app/og-image.png'],
   },
 };
 

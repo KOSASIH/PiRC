@@ -326,14 +326,14 @@ export default function AuditMainnetPage() {
             <button
               onClick={runScan}
               disabled={loading}
-              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#171C28] px-3.5 py-2 text-xs font-medium text-gray-200 hover:border-amber-400/40 hover:text-white disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#171C28] px-3.5 py-2 text-xs font-medium text-gray-200 hover:border-amber-400/40 hover:text-white disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               {loading ? 'Scanning Repo...' : 'Re-run Live Audit'}
             </button>
             <button
               onClick={resetChecklist}
-              className="min-h-[40px] rounded-lg border border-white/10 bg-[#090B10] px-3.5 py-2 text-xs font-medium text-gray-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] rounded-lg border border-white/10 bg-[#090B10] px-3.5 py-2 text-xs font-medium text-gray-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Reset Sign-off
             </button>
@@ -438,7 +438,7 @@ export default function AuditMainnetPage() {
           <button
             onClick={connectTestnetWallet}
             disabled={testnetLoading}
-            className="min-h-[40px] inline-flex items-center gap-2 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3.5 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/25 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3.5 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/25 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
           >
             <Wallet className="w-3.5 h-3.5" />
             {testnetConnected ? 'Testnet Wallet Connected' : 'Test Wallet Connect'}

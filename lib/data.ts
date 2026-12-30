@@ -627,7 +627,7 @@ export const PIRC_SPECS: PircSpecItem[] = [
     abstract: 'Final PiRC integrating PiRC 1-24 into one unified system — the Genesis Constitution of KOSASIH PiRC.',
     specs: [
       '6-Layer Integration Map: Identity (8,15,22), Money (1,19,4), Intelligence (3,5,6,12,21), Banking (2,7,13,24), Society (9,10,14,16,17), Future (11,23,18,20).',
-      'Genesis Rules: PiRC-21 AI Constitution is supreme, all PiRCs interoperable, DAO-only upgrades, 100% open source.',
+      'Genesis Rules: PiRC-21 AI Constitution is supreme, all PiRC protocols interoperable, DAO-only upgrades, 100% open source.',
       'Genesis Version V1.0 (2026-11-30); Phase 1 (2026: PiRC 1-10), Phase 2 (2027: PiRC 11-20), Phase 3 (2028+: PiRC 21-25).',
       'Functions: get_pirc_status, check_compatibility, propose_upgrade.',
     ],

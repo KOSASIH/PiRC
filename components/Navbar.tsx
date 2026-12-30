@@ -55,7 +55,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3">
         <Link
           href="/"
           className="text-base sm:text-xl font-bold tracking-tight text-amber-400 whitespace-nowrap shrink-0"
@@ -90,7 +90,7 @@ export function Navbar() {
               theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             }
             title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg border border-amber-500/35 bg-[#0D1017] text-amber-300 hover:bg-amber-500/15 transition-colors shrink-0"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-amber-500/35 bg-[#0D1017] text-amber-300 hover:bg-amber-500/15 transition-colors shrink-0"
           >
             {theme === 'dark' ? (
               <Sun className="w-4 h-4" />
@@ -109,7 +109,7 @@ export function Navbar() {
               onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
               aria-label="Switch language to English"
-              className={`min-h-[32px] rounded-md px-2 py-1 transition-colors ${
+              className={`min-h-[44px] min-w-[38px] rounded-md px-2.5 py-1 transition-colors ${
                 lang === 'en'
                   ? 'bg-amber-500 text-black'
                   : 'text-gray-300 hover:text-amber-300'
@@ -122,7 +122,7 @@ export function Navbar() {
               onClick={() => setLang('id')}
               aria-pressed={lang === 'id'}
               aria-label="Switch language to Indonesian"
-              className={`min-h-[32px] rounded-md px-2 py-1 transition-colors ${
+              className={`min-h-[44px] min-w-[38px] rounded-md px-2.5 py-1 transition-colors ${
                 lang === 'id'
                   ? 'bg-amber-500 text-black'
                   : 'text-gray-300 hover:text-amber-300'
@@ -134,7 +134,7 @@ export function Navbar() {
 
           <button
             onClick={loginWithPi}
-            className="min-h-[40px] sm:min-h-[44px] rounded-lg bg-amber-500 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] rounded-lg bg-amber-500 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
           >
             {authMode === 'pi' ? `${username} · Pi Auth` : t('btn.launchPi')}
           </button>

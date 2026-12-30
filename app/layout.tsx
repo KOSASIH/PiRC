@@ -46,7 +46,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const OG_TITLE = 'KOSASIH PiRC - Genesis Eternal 1-50';
+const OG_DESCRIPTION =
+  'Independent community proposal. 50 frozen protocols. Build 50/50 PASS. Audit 6/6 Hash Verified. Testnet demo only. Prepared, not submitted yet.';
+const SITE_URL = 'https://pi-rc-eight.vercel.app';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   appleWebApp: {
@@ -60,23 +66,24 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
     siteName: 'KOSASIH PiRC',
     images: [
       {
-        url: '/pwa-512x512.png',
-        width: 512,
-        height: 512,
-        alt: 'KOSASIH PiRC Logo',
+        url: 'https://pi-rc-eight.vercel.app/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'KOSASIH PiRC - Everything prepared. Nothing claimed.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ['/pwa-512x512.png'],
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: ['https://pi-rc-eight.vercel.app/og-image.png'],
   },
 };
 

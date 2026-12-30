@@ -312,7 +312,7 @@ export default function HomePage() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setModeTab('demo')}
-            className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`min-h-[44px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               modeTab === 'demo'
                 ? 'bg-amber-500 text-black'
                 : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'
@@ -323,7 +323,7 @@ export default function HomePage() {
           <span className="text-gray-600" aria-hidden="true">|</span>
           <button
             onClick={() => setModeTab('testnet')}
-            className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`min-h-[44px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               modeTab === 'testnet'
                 ? 'bg-amber-500 text-black'
                 : 'border border-white/15 bg-[#171C28] text-gray-300 hover:text-white'

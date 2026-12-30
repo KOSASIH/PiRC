@@ -1,5 +1,15 @@
 # KOSASIH PiRC - GENESIS ETERNAL 1-50 - UNTOUCHABLE
 
+> **Status:** v1.15 Pre-release. Independent community proposal. NOT submitted yet, NOT adopted, NOT on mainnet. Testnet demo only.
+>
+> **Everything prepared. Nothing claimed.**
+>
+> - **Live Demo:** https://pi-rc-eight.vercel.app
+> - **Review Pack:** [`/mainnet-ready`](https://pi-rc-eight.vercel.app/mainnet-ready)
+> - **Security Warning:** Never enter your Pi passphrase anywhere.
+
+---
+
 KOSASIH PiRC 1-50 GENESIS ETERNAL UNTOUCHABLE. Complete Civilization Protocol: Pi to Super Intelligence to Quantum to Space to Consciousness to Eternity. Forked from [PiNetwork/PiRC](https://github.com/PiNetwork/PiRC). Not affiliated with Pi Core Team.
 
 See [GENESIS.md](GENESIS.md) for the complete 1–50 executive summary.

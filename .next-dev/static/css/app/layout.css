@@ -93,6 +93,10 @@
     --text-4xl--line-height: calc(2.5 / 2.25);
     --text-6xl: 3.75rem;
     --text-6xl--line-height: 1;
+    --text-7xl: 4.5rem;
+    --text-7xl--line-height: 1;
+    --text-8xl: 6rem;
+    --text-8xl--line-height: 1;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -380,6 +384,9 @@
   .mx-auto {
     margin-inline: auto;
   }
+  .my-6 {
+    margin-block: calc(var(--spacing) * 6);
+  }
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
   }
@@ -548,14 +555,8 @@
   .max-h-\[85vh\] {
     max-height: 85vh;
   }
-  .min-h-\[32px\] {
-    min-height: 32px;
-  }
   .min-h-\[36px\] {
     min-height: 36px;
-  }
-  .min-h-\[38px\] {
-    min-height: 38px;
   }
   .min-h-\[40px\] {
     min-height: 40px;
@@ -653,14 +654,11 @@
   .min-w-0 {
     min-width: 0px;
   }
-  .min-w-\[36px\] {
-    min-width: 36px;
-  }
   .min-w-\[38px\] {
     min-width: 38px;
   }
-  .min-w-\[40px\] {
-    min-width: 40px;
+  .min-w-\[44px\] {
+    min-width: 44px;
   }
   .min-w-\[48px\] {
     min-width: 48px;
@@ -1678,6 +1676,9 @@
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
   }
+  .py-14 {
+    padding-block: calc(var(--spacing) * 14);
+  }
   .pt-1 {
     padding-top: var(--spacing);
   }
@@ -1765,6 +1766,10 @@
   .text-6xl {
     font-size: var(--text-6xl);
     line-height: var(--tw-leading, var(--text-6xl--line-height));
+  }
+  .text-7xl {
+    font-size: var(--text-7xl);
+    line-height: var(--tw-leading, var(--text-7xl--line-height));
   }
   .text-base {
     font-size: var(--text-base);
@@ -2301,9 +2306,6 @@
     .sm\:inline {
       display: inline;
     }
-    .sm\:min-h-\[44px\] {
-      min-height: 44px;
-    }
     .sm\:w-64 {
       width: calc(var(--spacing) * 64);
     }
@@ -2343,6 +2345,9 @@
     .sm\:p-10 {
       padding: calc(var(--spacing) * 10);
     }
+    .sm\:p-16 {
+      padding: calc(var(--spacing) * 16);
+    }
     .sm\:px-4 {
       padding-inline: calc(var(--spacing) * 4);
     }
@@ -2367,6 +2372,10 @@
     .sm\:text-6xl {
       font-size: var(--text-6xl);
       line-height: var(--tw-leading, var(--text-6xl--line-height));
+    }
+    .sm\:text-8xl {
+      font-size: var(--text-8xl);
+      line-height: var(--tw-leading, var(--text-8xl--line-height));
     }
     .sm\:text-base {
       font-size: var(--text-base);
@@ -2468,9 +2477,6 @@
     }
     .lg\:flex {
       display: flex;
-    }
-    .lg\:w-72 {
-      width: calc(var(--spacing) * 72);
     }
     .lg\:w-80 {
       width: calc(var(--spacing) * 80);
@@ -2705,8 +2711,16 @@ html.light .border-slate-300\/35 {
   border-color: #94a3b8 !important;
 }
 html.light .bg-white\/5,
-html.light .bg-white\/10 {
+html.light .bg-white\/10,
+html.light .bg-gray-800 {
   background-color: #e5e7eb !important;
+}
+html.light .bg-\[\#11151E\] .text-amber-100,
+html.light .bg-amber-500\/20 .text-amber-100 {
+  color: #78350f !important;
+}
+html.light .bg-black\/40 {
+  background-color: rgba(17, 24, 39, 0.72) !important;
 }
 html.light input,
 html.light select,
