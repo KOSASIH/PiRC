@@ -107,6 +107,12 @@ export function Footer() {
           >
             {t('footer.adminDemo')}
           </Link>
+          <Link
+            href="/mainnet-ready"
+            className="min-h-[48px] inline-flex items-center text-amber-300 hover:text-amber-200 underline underline-offset-4 whitespace-nowrap shrink-0"
+          >
+            {t('footer.mainnetReady')}
+          </Link>
         </div>
       </div>
 

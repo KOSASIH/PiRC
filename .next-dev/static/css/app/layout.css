@@ -317,6 +317,9 @@
   .bottom-20 {
     bottom: calc(var(--spacing) * 20);
   }
+  .-left-\[9999px\] {
+    left: calc(9999px * -1);
+  }
   .left-0 {
     left: 0px;
   }
@@ -571,6 +574,9 @@
   }
   .min-h-\[56px\] {
     min-height: 56px;
+  }
+  .min-h-\[58px\] {
+    min-height: 58px;
   }
   .min-h-\[84px\] {
     min-height: 84px;
@@ -1834,6 +1840,9 @@
   .whitespace-nowrap {
     white-space: nowrap;
   }
+  .whitespace-pre-wrap {
+    white-space: pre-wrap;
+  }
   .text-amber-100 {
     color: var(--color-amber-100);
   }
@@ -2113,6 +2122,14 @@
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:border-amber-400\/50:hover {
         border-color: color-mix(in oklab, var(--color-amber-400) 50%, transparent);
+      }
+    }
+    .hover\:border-amber-400\/60:hover {
+      border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 60%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:border-amber-400\/60:hover {
+        border-color: color-mix(in oklab, var(--color-amber-400) 60%, transparent);
       }
     }
     .hover\:border-white\/25:hover {

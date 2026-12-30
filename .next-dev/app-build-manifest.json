@@ -100,6 +100,16 @@
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/admin-demo/layout.js"
+    ],
+    "/mainnet-ready/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/mainnet-ready/page.js"
+    ],
+    "/mainnet-ready/layout": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/mainnet-ready/layout.js"
     ]
   }
 }

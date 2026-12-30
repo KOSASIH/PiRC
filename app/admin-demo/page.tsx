@@ -72,7 +72,7 @@ const PATCH_TIMELINE: Array<{
   { version: 'v1.12', labelKey: 'adm.patch112', status: 'DONE' },
   { version: 'v1.13', labelKey: 'adm.patch113', status: 'DONE' },
   { version: 'v1.14', labelKey: 'adm.patch114', status: 'DONE' },
-  { version: 'v1.15', labelKey: 'adm.patch115', status: 'NEXT' },
+  { version: 'v1.15', labelKey: 'adm.patch115', status: 'DONE' },
 ];
 
 const READINESS_ITEMS: Array<{ labelKey: string; done: boolean }> = [
@@ -482,6 +482,10 @@ export default function AdminDemoPage() {
             );
           })}
         </ol>
+
+        <div className="rounded-lg border border-amber-400/35 bg-[#090B10] px-4 py-3 text-xs sm:text-sm font-mono font-medium text-amber-300">
+          {t('adm.patchCompleteLine')}
+        </div>
       </section>
 
       {/* Section 6: Readiness Checklist */}

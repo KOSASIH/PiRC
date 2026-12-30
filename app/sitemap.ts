@@ -26,6 +26,7 @@ const ROUTES: Array<{
   { path: '/faq', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/leaderboard', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/staking', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/mainnet-ready', priority: 0.9, changeFrequency: 'monthly' },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
