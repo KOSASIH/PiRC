@@ -43,7 +43,7 @@ const TABS = [
 
 const SHARE_URL = 'https://pi-rc-eight.vercel.app/';
 const SHARE_TEXT =
-  'KOSASIH PiRC - The Super Intelligence Financial System for Pi Network. 50 Protocols, 50/50 Build PASS, 6/6 Audit PASS, Genesis 1-50 Frozen Forever. TESTNET ONLY. Check: https://pi-rc-eight.vercel.app/';
+  'KOSASIH PiRC - Genesis Eternal 1-50. Independent community proposal. 50 frozen protocols. Build 50/50 PASS. Audit 6/6 Hash Verified. Testnet demo only. Prepared, not submitted yet. Check: https://pi-rc-eight.vercel.app/';
 
 export default function HomePage() {
   const { t } = useLanguage();

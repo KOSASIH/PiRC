@@ -3,9 +3,10 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'KOSASIH — PiRC Super Intelligence Financial System',
-    short_name: 'KOSASIH Pi',
-    description: 'The Global Super Intelligence, Hyper-Intelligence & Autonomous Financial System for Pi Network.',
+    name: 'KOSASIH PiRC - Genesis Eternal 1-50',
+    short_name: 'PiRC',
+    description:
+      'Independent community proposal. 50 frozen protocols. Build 50/50 PASS. Audit 6/6 Hash Verified. Testnet demo only. Prepared, not submitted yet.',
     start_url: '/',
     scope: '/',
     display: 'standalone',
