@@ -24,6 +24,7 @@ export function Navbar() {
     { href: '/autonomous-banking', label: 'Banking' },
     { href: '/pirc-protocols', label: 'PiRC 1-50' },
     { href: '/audit-mainnet', label: 'Audit & Mainnet' },
+    { href: '/leaderboard', label: 'Leaderboard' },
     { href: '/faq', label: 'FAQ' },
   ];
 
@@ -56,7 +57,7 @@ export function Navbar() {
           KOSASIH PiRC
         </Link>
 
-        <nav className="hidden md:flex items-center gap-5 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-sm font-medium">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (

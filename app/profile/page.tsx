@@ -9,6 +9,7 @@ import {
   Edit3,
   ExternalLink,
   ShieldCheck,
+  Trophy,
   UserCheck,
   Wallet,
 } from 'lucide-react';
@@ -127,6 +128,14 @@ export default function ProfilePage() {
             >
               <Wallet className="w-4 h-4" />
               Open Sovereign Wallet
+            </Link>
+
+            <Link
+              href="/leaderboard"
+              className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-500/40 bg-[#171C28] px-5 py-2.5 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Trophy className="w-4 h-4" />
+              View Pi Score Leaderboard
             </Link>
           </div>
 

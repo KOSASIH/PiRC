@@ -20,10 +20,6 @@ const MODAL_COPY: Record<string, { title: string; body: string }> = {
     title: 'Contact KOSASIH Ecosystem',
     body: 'Open-source governance & protocol discussions are hosted at github.com/KOSASIH/PiRC and via Pi Network community channels.',
   },
-  'Pi Core Team': {
-    title: 'Pi Core Team Compliance',
-    body: 'Fully aligned with Pi Network Testnet (Mainnet Ready) guidelines: Pi SDK authentication only, KYC-gated RWA ownership, and transparent Explorer-linked settlements.',
-  },
 };
 
 export function Footer() {
@@ -38,8 +34,16 @@ export function Footer() {
             <span className="mx-2" aria-hidden="true">-</span>
             <span>Stellar Soroban Rust WASM + Pi Network Testnet (Mainnet Ready)</span>
           </div>
-          <div className="text-xs text-gray-500">
-            Forked from PiNetwork/PiRC · Not affiliated with Pi Core Team · Original LICENSE (PiOS License) retained
+          <div className="text-xs text-gray-400">
+            KOSASIH PiRC is independent and not affiliated with Pi Core Team. GitHub:{' '}
+            <Link
+              href="https://github.com/KOSASIH/PiRC"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-300 hover:text-amber-200 underline underline-offset-4"
+            >
+              github.com/KOSASIH/PiRC
+            </Link>
           </div>
         </div>
 
@@ -49,6 +53,12 @@ export function Footer() {
             className="min-h-[48px] inline-flex items-center text-amber-300 hover:text-amber-200 underline underline-offset-4 whitespace-nowrap shrink-0"
           >
             Audit &amp; Mainnet Readiness
+          </Link>
+          <Link
+            href="/leaderboard"
+            className="min-h-[48px] inline-flex items-center text-gray-400 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0"
+          >
+            Leaderboard
           </Link>
           <Link
             href="/faq"
@@ -65,14 +75,6 @@ export function Footer() {
               {label}
             </button>
           ))}
-          <Link
-            href="https://github.com/KOSASIH/PiRC"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[48px] inline-flex items-center text-amber-300 hover:text-amber-200 underline underline-offset-4"
-          >
-            GitHub: github.com/KOSASIH/PiRC
-          </Link>
         </div>
       </div>
 
