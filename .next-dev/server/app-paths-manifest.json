@@ -1,11 +1,12 @@
 {
   "/page": "app/page.js",
+  "/whitepaper/page": "app/whitepaper/page.js",
   "/wallet/page": "app/wallet/page.js",
   "/rwa/page": "app/rwa/page.js",
   "/profile/page": "app/profile/page.js",
   "/ai/page": "app/ai/page.js",
   "/pirc-protocols/page": "app/pirc-protocols/page.js",
   "/audit/page": "app/audit/page.js",
-  "/api/audit/route": "app/api/audit/route.js",
-  "/audit-mainnet/page": "app/audit-mainnet/page.js"
+  "/audit-mainnet/page": "app/audit-mainnet/page.js",
+  "/api/audit/route": "app/api/audit/route.js"
 }
