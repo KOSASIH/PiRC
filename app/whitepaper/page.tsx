@@ -302,6 +302,10 @@ export default function WhitepaperPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+
+        <p className="border-t border-white/10 pt-4 text-xs text-gray-400 leading-relaxed">
+          Forked from PiNetwork/PiRC. Format follows the official PiRC standard. Proposals by KOSASIH are independent and not yet adopted by Pi Core Team.
+        </p>
       </section>
     </div>
   );

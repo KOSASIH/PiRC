@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   AlertTriangle,
   ExternalLink,
+  Lock,
   ShieldCheck,
   Wallet,
 } from 'lucide-react';
@@ -186,6 +187,14 @@ export default function WalletPage() {
               <ArrowLeftRight className="w-4 h-4" />
               Swap
             </button>
+
+            <Link
+              href="/staking"
+              className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-500/40 bg-[#171C28] px-5 py-2.5 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Lock className="w-4 h-4" />
+              Lock Pi Demo, Boost Pi Score
+            </Link>
           </div>
 
           {demoAlert && (

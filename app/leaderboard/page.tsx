@@ -166,6 +166,16 @@ export default function LeaderboardPage() {
             />
           </div>
         </div>
+
+        <div className="pt-1">
+          <Link
+            href="/staking"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4"
+          >
+            <span>Boost your score in the staking demo</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </section>
 
       {/* Top 3 Podium */}

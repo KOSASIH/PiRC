@@ -45,6 +45,9 @@ export function Footer() {
               github.com/KOSASIH/PiRC
             </Link>
           </div>
+          <div className="text-[11px] text-gray-500">
+            Forked from PiNetwork/PiRC. Format follows the official PiRC standard. Proposals by KOSASIH are independent and not yet adopted by Pi Core Team.
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
@@ -53,6 +56,12 @@ export function Footer() {
             className="min-h-[48px] inline-flex items-center text-amber-300 hover:text-amber-200 underline underline-offset-4 whitespace-nowrap shrink-0"
           >
             Audit &amp; Mainnet Readiness
+          </Link>
+          <Link
+            href="/staking"
+            className="min-h-[48px] inline-flex items-center text-gray-400 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0"
+          >
+            Staking
           </Link>
           <Link
             href="/leaderboard"
