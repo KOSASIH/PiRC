@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
+import { useLanguage } from '@/lib/language-context';
 
 const PRESERVED_SIX_HASHES = [
   {
@@ -104,6 +105,7 @@ const MAINNET_TRIGGER_CONDITIONS = [
 ];
 
 export default function AuditPage() {
+  const { t } = useLanguage();
   const [hashAlert, setHashAlert] = useState<string | null>(null);
   const [triggerAlert, setTriggerAlert] = useState<string | null>(null);
   const [lastTriggerCheck, setLastTriggerCheck] = useState<string | null>(null);
@@ -130,10 +132,10 @@ export default function AuditPage() {
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <span className="text-xs font-mono text-gray-300">
-          v1.0.0-RC1 · GENESIS ETERNAL 1-50 FROZEN
+          v1.0.0-RC1 · {t('safety.frozen')}
         </span>
       </section>
 
@@ -144,10 +146,10 @@ export default function AuditPage() {
           <span>KOSASIH PiRC Verification Surface</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-white">
-          Audit &amp; Mainnet Readiness - Proof, Not Promise
+          {t('audit.title')}
         </h1>
         <p className="text-sm text-gray-400">
-          Verifiable Genesis Freeze state, 50/50 contract scaffolding audit checks, and PiRC-20 Mainnet Trigger status (Demo).
+          {t('audit.subtitle')}
         </p>
       </section>
 
@@ -157,7 +159,7 @@ export default function AuditPage() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
               <Lock className="w-4 h-4" />
-              <span>Section 1 · Genesis Freeze Proof</span>
+              <span>{t('audit.section1')}</span>
             </div>
             <h2 className="text-xl font-bold text-white">
               Genesis Eternal 1-50 - FROZEN - LOCKED
@@ -170,10 +172,10 @@ export default function AuditPage() {
           <button
             type="button"
             onClick={handleVerifyHashes}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2 text-xs font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2 text-xs font-semibold text-black hover:bg-amber-400 transition-colors shrink-0"
           >
-            <CheckCircle2 className="w-4 h-4" />
-            Verify All Hash (Demo)
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{t('audit.verifyAllHash')}</span>
           </button>
         </div>
 
@@ -257,7 +259,7 @@ export default function AuditPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
             <div className="text-xs font-mono text-amber-300">
-              Section 3 · Mainnet Trigger (PiRC-20)
+              {t('audit.section3')}
             </div>
             <h2 className="mt-1 text-xl font-bold text-white">
               PiRC-20 Global Mainnet Activation Conditions
@@ -267,10 +269,10 @@ export default function AuditPage() {
           <button
             type="button"
             onClick={handleCheckTriggerAgain}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-lg border border-amber-400/50 bg-[#171C28] px-4 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/15 transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2 rounded-lg border border-amber-400/50 bg-[#171C28] px-4 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/15 transition-colors shrink-0"
           >
-            <RefreshCw className="w-4 h-4" />
-            Check Trigger Again (Demo)
+            <RefreshCw className="w-4 h-4 shrink-0" />
+            <span>{t('audit.checkTriggerAgain')}</span>
           </button>
         </div>
 

@@ -4,11 +4,13 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEcosystem } from '@/lib/ecosystem-context';
+import { useLanguage } from '@/lib/language-context';
 import { ASSET_RATES_USD } from '@/lib/data';
 
 export function Navbar() {
   const pathname = usePathname();
   const { authMode, username, loginWithPi, piScore, balances } = useEcosystem();
+  const { lang, setLang, t } = useLanguage();
 
   const demoTotalUsd =
     balances.PI * ASSET_RATES_USD.PI +
@@ -18,15 +20,15 @@ export function Navbar() {
     balances.GOLD * ASSET_RATES_USD.GOLD;
 
   const navItems = [
-    { href: '/', label: 'Ecosystem' },
-    { href: '/super-intelligence', label: 'Super AI' },
-    { href: '/hyper-intelligence', label: 'Hyper AI' },
-    { href: '/autonomous-banking', label: 'Banking' },
-    { href: '/staking', label: 'Staking' },
-    { href: '/pirc-protocols', label: 'PiRC 1-50' },
-    { href: '/audit-mainnet', label: 'Audit & Mainnet' },
-    { href: '/leaderboard', label: 'Leaderboard' },
-    { href: '/faq', label: 'FAQ' },
+    { href: '/', label: t('nav.ecosystem') },
+    { href: '/super-intelligence', label: t('nav.superAi') },
+    { href: '/hyper-intelligence', label: t('nav.hyperAi') },
+    { href: '/autonomous-banking', label: t('nav.banking') },
+    { href: '/staking', label: t('nav.staking') },
+    { href: '/pirc-protocols', label: t('nav.pirc') },
+    { href: '/audit-mainnet', label: t('nav.auditMainnet') },
+    { href: '/leaderboard', label: t('nav.leaderboard') },
+    { href: '/faq', label: t('nav.faq') },
   ];
 
   return (
@@ -37,7 +39,7 @@ export function Navbar() {
             <span className="rounded border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 font-semibold text-amber-300">
               GENESIS ETERNAL 1-50 UNTOUCHABLE
             </span>
-            <span className="font-mono text-gray-400">
+            <span className="font-mono text-gray-400 hidden sm:inline">
               Runtime: Stellar Soroban Rust WASM + Pi Network Testnet (Mainnet Ready)
             </span>
           </div>
@@ -50,15 +52,15 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3">
         <Link
           href="/"
-          className="text-xl font-bold tracking-tight text-amber-400 whitespace-nowrap shrink-0"
+          className="text-base sm:text-xl font-bold tracking-tight text-amber-400 whitespace-nowrap shrink-0"
         >
           KOSASIH PiRC
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-3 xl:gap-4 text-xs xl:text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-4 text-xs xl:text-sm font-medium min-w-0">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
@@ -77,12 +79,43 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <div
+            role="group"
+            aria-label="Language selector"
+            className="inline-flex items-center rounded-lg border border-amber-500/35 bg-[#0D1017] p-0.5 text-[11px] font-mono font-bold"
+          >
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              className={`min-h-[32px] rounded-md px-2 py-1 transition-colors ${
+                lang === 'en'
+                  ? 'bg-amber-500 text-black'
+                  : 'text-gray-300 hover:text-amber-300'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('id')}
+              aria-pressed={lang === 'id'}
+              className={`min-h-[32px] rounded-md px-2 py-1 transition-colors ${
+                lang === 'id'
+                  ? 'bg-amber-500 text-black'
+                  : 'text-gray-300 hover:text-amber-300'
+              }`}
+            >
+              ID
+            </button>
+          </div>
+
           <button
             onClick={loginWithPi}
-            className="min-h-[44px] rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[40px] sm:min-h-[44px] rounded-lg bg-amber-500 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
           >
-            {authMode === 'pi' ? `${username} · Pi Auth` : 'Launch App with Pi'}
+            {authMode === 'pi' ? `${username} · Pi Auth` : t('btn.launchPi')}
           </button>
         </div>
       </div>

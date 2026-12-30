@@ -13,9 +13,11 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useEcosystem } from '@/lib/ecosystem-context';
+import { useLanguage } from '@/lib/language-context';
 import { ASSET_RATES_USD } from '@/lib/data';
 
 export default function WalletPage() {
+  const { t } = useLanguage();
   const {
     balances,
     walletAddress,
@@ -83,10 +85,10 @@ export default function WalletPage() {
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <span className="text-xs font-mono text-gray-300">
-          GENESIS ETERNAL 1-50 · FROZEN
+          {t('safety.frozen')}
         </span>
       </section>
 
@@ -190,10 +192,10 @@ export default function WalletPage() {
 
             <Link
               href="/staking"
-              className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-500/40 bg-[#171C28] px-5 py-2.5 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-500/40 bg-[#171C28] px-5 py-2.5 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors shrink-0"
             >
-              <Lock className="w-4 h-4" />
-              Lock Pi Demo, Boost Pi Score
+              <Lock className="w-4 h-4 shrink-0" />
+              <span>{t('wallet.stakingLink')}</span>
             </Link>
           </div>
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import './globals.css';
 import { EcosystemProvider } from '@/lib/ecosystem-context';
+import { LanguageProvider } from '@/lib/language-context';
 import { Navbar } from '@/components/Navbar';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { AIBankerChat } from '@/components/AIBankerChat';
@@ -41,14 +42,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen bg-[#090B10] text-gray-100 font-sans antialiased">
         <Script src="https://sdk.minepi.com/pi-sdk.js" strategy="afterInteractive" />
-        <EcosystemProvider>
-          <OfflineIndicator />
-          <Navbar />
-          <main className="mx-auto max-w-7xl px-4 sm:px-6 py-8">{children}</main>
-          <AIBankerChat />
-          <MobileBottomNav />
-          <Footer />
-        </EcosystemProvider>
+        <LanguageProvider>
+          <EcosystemProvider>
+            <OfflineIndicator />
+            <Navbar />
+            <main className="mx-auto max-w-7xl px-4 sm:px-6 py-8">{children}</main>
+            <AIBankerChat />
+            <MobileBottomNav />
+            <Footer />
+          </EcosystemProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

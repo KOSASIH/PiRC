@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, Award, Building2, X } from 'lucide-react';
 import { useEcosystem } from '@/lib/ecosystem-context';
+import { useLanguage } from '@/lib/language-context';
 
 type RwaFilter = 'All' | 'Real Estate' | 'Gold Mine' | 'Solar Farm' | 'Vineyard';
 type RwaSort = 'apy-highest' | 'price-lowest';
@@ -45,6 +46,7 @@ const GRADIENT_CLASSES: Record<string, string> = {
 };
 
 export default function RwaPage() {
+  const { t } = useLanguage();
   const { rwaAssets, buyRwa, balances } = useEcosystem();
   const [notice, setNotice] = useState<string | null>(null);
   const [modalNotice, setModalNotice] = useState<string | null>(null);
@@ -73,7 +75,7 @@ export default function RwaPage() {
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <span className="text-xs font-mono text-gray-300">
           PiRC-4 Fractional RWA · Demo Mode

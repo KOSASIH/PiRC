@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { ASSET_RATES_USD } from '@/lib/data';
 import { useEcosystem } from '@/lib/ecosystem-context';
+import { useLanguage } from '@/lib/language-context';
 import { PWAInstallButton } from '@/components/PWAInstallButton';
 import { WalletOverviewTab } from '@/components/tabs/WalletOverviewTab';
 import { StakingExchangeTab } from '@/components/tabs/StakingExchangeTab';
@@ -45,6 +46,7 @@ const SHARE_TEXT =
   'KOSASIH PiRC - The Super Intelligence Financial System for Pi Network. 50 Protocols, 50/50 Build PASS, 6/6 Audit PASS, Genesis 1-50 Frozen Forever. TESTNET ONLY. Check: https://pi-rc-eight.vercel.app/';
 
 export default function HomePage() {
+  const { t } = useLanguage();
   const [copyAlert, setCopyAlert] = useState<string | null>(null);
   const {
     balances,
@@ -72,7 +74,7 @@ export default function HomePage() {
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-gray-300 tabular-nums">
           <span>
@@ -93,46 +95,46 @@ export default function HomePage() {
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 rounded-md border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-mono font-semibold text-amber-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>GENESIS ETERNAL 1-50 · FROZEN FOREVER</span>
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span>{t('home.badge')}</span>
             </div>
             <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white">
               KOSASIH PiRC
             </h1>
             <p className="text-xl sm:text-2xl font-semibold text-amber-300 leading-snug">
-              The Super Intelligence Financial System for Pi Network
+              {t('home.subtitle')}
             </p>
             <p className="text-base text-gray-300 max-w-2xl leading-relaxed">
-              Built by KOSASIH for 100M+ Pioneers. 50 Protocols. 50 Contracts. 1 Genesis. Frozen Forever.
+              {t('home.desc')}
             </p>
 
             {/* 2 Big Buttons + Optional PWA Install / Testnet Connect */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/wallet"
-                className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-6 py-3 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap"
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-6 py-3 text-sm font-semibold text-black hover:bg-amber-400 transition-colors"
               >
-                <span>Launch App with Pi (Demo)</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{t('home.ctaWallet')}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
               <Link
                 href="/pirc-protocols"
-                className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-500/45 bg-[#171C28] px-6 py-3 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors whitespace-nowrap"
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-500/45 bg-[#171C28] px-6 py-3 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors"
               >
-                <span>View PiRC 1-50 (Demo)</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{t('home.ctaPirc')}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
               <button
                 type="button"
                 onClick={connectTestnetWallet}
                 disabled={testnetLoading}
-                className="min-h-[48px] rounded-lg border border-white/15 bg-[#090B10] px-5 py-3 text-xs font-semibold text-gray-200 hover:border-amber-400/50 disabled:opacity-60 transition-colors whitespace-nowrap"
+                className="min-h-[48px] rounded-lg border border-white/15 bg-[#090B10] px-5 py-3 text-xs font-semibold text-gray-200 hover:border-amber-400/50 disabled:opacity-60 transition-colors"
               >
                 {testnetLoading
-                  ? 'Connecting Pi Testnet...'
+                  ? t('home.ctaConnecting')
                   : testnetConnected
-                    ? 'Pi Testnet Connected'
-                    : 'Connect Pi Testnet Wallet'}
+                    ? t('home.ctaConnected')
+                    : t('home.ctaConnect')}
               </button>
               <PWAInstallButton />
             </div>
@@ -274,32 +276,32 @@ export default function HomePage() {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
               <Lock className="w-4 h-4" />
-              <span>Proof, Not Promise</span>
+              <span>{t('proof.title')}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Genesis Eternal 1-50 - FROZEN - Ready for Pi Core Team Review, NOT YET Mainnet Live
+              {t('home.proofSubtitle')}
             </h2>
             <p className="text-xs font-mono text-gray-400">
-              No Promise of Profit. No Real Pi. Demo Only.
+              {t('home.proofNote')}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/audit"
-              className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap"
+              className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors"
             >
-              <span>View Audit Page</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{t('home.viewAudit')}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </Link>
             <a
               href="https://github.com/KOSASIH/PiRC"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-gray-200 hover:border-amber-400/50 hover:text-white transition-colors whitespace-nowrap"
+              className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-gray-200 hover:border-amber-400/50 hover:text-white transition-colors"
             >
-              <span>View Repo on GitHub</span>
-              <ExternalLink className="w-4 h-4" />
+              <span>{t('home.viewGithub')}</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
             </a>
           </div>
         </div>

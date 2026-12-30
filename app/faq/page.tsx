@@ -14,146 +14,34 @@ import {
   Send,
   ShieldAlert,
 } from 'lucide-react';
-
-interface FaqItem {
-  id: number;
-  question: string;
-  answer: string;
-  keywords?: string;
-}
-
-const FAQ_ITEMS: FaqItem[] = [
-  {
-    id: 1,
-    question: 'Is PiRC a new coin?',
-    answer:
-      'No. PiRC is not a coin and not a token sale. There is no pre-mint and no further mint. PiRC is a protocol layer proposed on top of Pi Network.',
-    keywords: 'token sale mint protocol coin',
-  },
-  {
-    id: 2,
-    question: 'Is KOSASIH affiliated with Pi Core Team?',
-    answer:
-      'No. KOSASIH is an independent Pioneer effort. Nothing here is officially adopted, endorsed, or reviewed by Pi Core Team unless stated otherwise in writing.',
-    keywords: 'official core team pioneer affiliation endorsed',
-  },
-  {
-    id: 3,
-    question: 'What are the 50 PiRC?',
-    answer:
-      '50 protocol proposals, PiRC 1 to 50, grouped in 5 families: core standards, autonomous banking, identity and reputation, AI agents, and governance. Genesis Eternal 1-50 is frozen forever, so the numbering will never change.',
-    keywords: 'protocols families genesis eternal frozen numbering',
-  },
-  {
-    id: 4,
-    question: 'Is this real money? Can I transact?',
-    answer:
-      'No. This is a testnet demo. Balances, Pi Score, staking, and RWA values shown are simulated. Never send real Pi to any address shown here.',
-    keywords: 'money testnet demo simulated balances staking rwa',
-  },
-  {
-    id: 5,
-    question: 'Is it safe? Will you ask for my passphrase?',
-    answer:
-      'We will never ask for your Pi passphrase, seed phrase, or private key. Anyone who asks is a scammer. Report and block them.',
-    keywords: 'security safe scammer seed phrase private key passphrase',
-  },
-  {
-    id: 6,
-    question: 'What does 50/50 Build and 6/6 Audit mean?',
-    answer:
-      '50 of 50 protocol modules build successfully, and 6 of 6 audit hashes verify against the published record. You can check them on the /audit page.',
-    keywords: 'build audit hashes verify modules record',
-  },
-  {
-    id: 7,
-    question: 'What is Pi Score?',
-    answer:
-      'A demo reputation score from 0 to 1000 based on identity, contribution, and activity signals proposed in the PiRC identity standard. It has no monetary value.',
-    keywords: 'reputation identity score 1000 842',
-  },
-  {
-    id: 8,
-    question: 'How can I contribute or review?',
-    answer:
-      'Read the proposals on GitHub: github.com/KOSASIH/PiRC. Open an issue with your review, correction, or counter-proposal. Serious technical criticism is welcome.',
-    keywords: 'contribute review github issue feedback open source',
-  },
-  {
-    id: 9,
-    question: 'When mainnet?',
-    answer:
-      'Only if and when the protocols pass review, security audit, and ecosystem adoption. No date is promised. Anyone promising a date or profit in our name is not us.',
-    keywords: 'mainnet launch date roadmap profit',
-  },
-  {
-    id: 10,
-    question: 'Who is KOSASIH?',
-    answer:
-      'An independent Pioneer building protocol proposals in the open since 2019, so the community can review, criticize, and improve them.',
-    keywords: 'founder author pioneer 2019 kosasih',
-  },
-];
+import { FAQ_ITEMS_BY_LANG, type LocalizedFaqItem } from '@/lib/i18n';
+import { useLanguage } from '@/lib/language-context';
 
 const CONTACT_TOPICS = ['Review', 'Bug', 'Partnership', 'Other'] as const;
 type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
-const TOAST_MESSAGE =
-  'Message saved in demo mode. For real contact, use GitHub Issues.';
-
-function renderAnswer(item: FaqItem) {
-  if (item.id === 6) {
-    return (
-      <>
-        50 of 50 protocol modules build successfully, and 6 of 6 audit hashes verify against the published record. You can check them on the{' '}
-        <Link
-          href="/audit"
-          className="text-amber-300 hover:text-amber-200 underline underline-offset-4"
-        >
-          /audit
-        </Link>{' '}
-        page.
-      </>
-    );
-  }
-  if (item.id === 8) {
-    return (
-      <>
-        Read the proposals on GitHub:{' '}
-        <a
-          href="https://github.com/KOSASIH/PiRC"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-amber-300 hover:text-amber-200 underline underline-offset-4"
-        >
-          github.com/KOSASIH/PiRC
-        </a>
-        . Open an issue with your review, correction, or counter-proposal. Serious technical criticism is welcome.
-      </>
-    );
-  }
-  return item.answer;
-}
-
 export default function FaqPage() {
+  const { lang, t } = useLanguage();
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<number | null>(1);
 
   const [name, setName] = useState('');
   const [topic, setTopic] = useState<ContactTopic>('Review');
   const [message, setMessage] = useState('');
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState(false);
+
+  const items = FAQ_ITEMS_BY_LANG[lang] ?? FAQ_ITEMS_BY_LANG.en;
 
   const filteredFaqs = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return FAQ_ITEMS;
-    return FAQ_ITEMS.filter(
+    if (!q) return items;
+    return items.filter(
       (item) =>
         item.question.toLowerCase().includes(q) ||
         item.answer.toLowerCase().includes(q) ||
-        (item.keywords?.toLowerCase().includes(q) ?? false)
+        item.keywords.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [items, query]);
 
   const handleToggle = (id: number) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -165,7 +53,54 @@ export default function FaqPage() {
     setName('');
     setTopic('Review');
     setMessage('');
-    setToast(TOAST_MESSAGE);
+    setToast(true);
+  };
+
+  const renderAnswer = (item: LocalizedFaqItem) => {
+    if (item.id === 6) {
+      const parts = item.answer.split('/audit');
+      if (parts.length === 2) {
+        return (
+          <>
+            {parts[0]}
+            <Link
+              href="/audit"
+              className="text-amber-300 hover:text-amber-200 underline underline-offset-4"
+            >
+              /audit
+            </Link>
+            {parts[1]}
+          </>
+        );
+      }
+    }
+    if (item.id === 8) {
+      const parts = item.answer.split('github.com/KOSASIH/PiRC');
+      if (parts.length === 2) {
+        return (
+          <>
+            {parts[0]}
+            <a
+              href="https://github.com/KOSASIH/PiRC"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-300 hover:text-amber-200 underline underline-offset-4"
+            >
+              github.com/KOSASIH/PiRC
+            </a>
+            {parts[1]}
+          </>
+        );
+      }
+    }
+    return item.answer;
+  };
+
+  const topicLabel = (opt: ContactTopic) => {
+    if (opt === 'Review') return t('faq.topicReview');
+    if (opt === 'Bug') return t('faq.topicBug');
+    if (opt === 'Partnership') return t('faq.topicPartnership');
+    return t('faq.topicOther');
   };
 
   return (
@@ -174,10 +109,10 @@ export default function FaqPage() {
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <span className="text-xs font-mono text-gray-300">
-          GENESIS ETERNAL 1-50 · FROZEN
+          {t('safety.frozen')}
         </span>
       </section>
 
@@ -189,20 +124,20 @@ export default function FaqPage() {
             className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-300 hover:text-amber-200 underline underline-offset-4"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Whitepaper</span>
+            <span>{t('faq.backWhitepaper')}</span>
           </Link>
         </div>
 
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
             <HelpCircle className="w-4 h-4" />
-            <span>Honest Answers · Open Review</span>
+            <span>{t('faq.eyebrow')}</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-bold text-white">
-            Frequently Asked Questions
+            {t('faq.title')}
           </h1>
           <p className="text-sm sm:text-base text-gray-300">
-            KOSASIH PiRC, independent protocol layer for Pi Network. Testnet demo.
+            {t('faq.subtitle')}
           </p>
         </div>
 
@@ -213,8 +148,8 @@ export default function FaqPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search questions by keyword..."
-            aria-label="Search FAQ questions"
+            placeholder={t('faq.searchPlaceholder')}
+            aria-label={t('faq.searchPlaceholder')}
             className="w-full min-h-[46px] rounded-lg border border-white/15 bg-[#090B10] pl-10 pr-4 text-sm text-white placeholder:text-gray-500 focus:border-amber-400/60 focus:outline-none"
           />
         </div>
@@ -225,16 +160,14 @@ export default function FaqPage() {
         {filteredFaqs.length === 0 ? (
           <div className="rounded-xl border border-white/10 bg-[#11151E] p-8 text-center space-y-3">
             <HelpCircle className="w-6 h-6 text-amber-300 mx-auto" />
-            <p className="text-sm sm:text-base text-gray-200">
-              No matching question. Try another keyword or ask on GitHub.
-            </p>
+            <p className="text-sm sm:text-base text-gray-200">{t('faq.empty')}</p>
             <a
               href="https://github.com/KOSASIH/PiRC/issues"
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-[44px] inline-flex items-center gap-2 rounded-lg border border-amber-400/40 bg-[#090B10] px-4 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors"
             >
-              <span>Open a GitHub Issue</span>
+              <span>{t('faq.openIssue')}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -292,10 +225,10 @@ export default function FaqPage() {
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
               <MessageSquare className="w-4 h-4" />
-              <span>Open Source Review &amp; Feedback</span>
+              <span>{t('faq.contactEyebrow')}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Contact and Review
+              {t('faq.contactTitle')}
             </h2>
             <p className="text-sm text-gray-300">
               GitHub:{' '}
@@ -314,10 +247,10 @@ export default function FaqPage() {
             href="https://github.com/KOSASIH/PiRC/issues"
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors shrink-0 text-center"
           >
-            <span>Open a GitHub Issue</span>
-            <ExternalLink className="w-4 h-4" />
+            <span>{t('faq.openIssue')}</span>
+            <ExternalLink className="w-4 h-4 shrink-0" />
           </a>
         </div>
 
@@ -325,11 +258,11 @@ export default function FaqPage() {
         <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-4 flex items-start gap-3">
           <ShieldAlert className="w-5 h-5 text-red-300 shrink-0 mt-0.5" />
           <p className="text-sm text-red-200 leading-relaxed">
-            We never contact you first asking for Pi, passphrase, or payment. Verify every account claiming to be KOSASIH.
+            {t('faq.securityNote')} {t('faq.securityVerify')}
           </p>
         </div>
 
-        {/* Simple Demo Contact Form (No Email Field, No External Send) */}
+        {/* Simple Demo Contact Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
@@ -337,7 +270,7 @@ export default function FaqPage() {
                 htmlFor="contact-name"
                 className="block text-xs font-mono uppercase tracking-wider text-gray-300"
               >
-                Name
+                {t('faq.formName')}
               </label>
               <input
                 id="contact-name"
@@ -345,7 +278,7 @@ export default function FaqPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your name or Pioneer handle"
+                placeholder={t('faq.formNamePlaceholder')}
                 className="w-full min-h-[46px] rounded-lg border border-white/15 bg-[#090B10] px-3.5 text-sm text-white placeholder:text-gray-500 focus:border-amber-400/60 focus:outline-none"
               />
             </div>
@@ -355,7 +288,7 @@ export default function FaqPage() {
                 htmlFor="contact-topic"
                 className="block text-xs font-mono uppercase tracking-wider text-gray-300"
               >
-                Topic
+                {t('faq.formTopic')}
               </label>
               <select
                 id="contact-topic"
@@ -365,7 +298,7 @@ export default function FaqPage() {
               >
                 {CONTACT_TOPICS.map((opt) => (
                   <option key={opt} value={opt}>
-                    {opt}
+                    {topicLabel(opt)}
                   </option>
                 ))}
               </select>
@@ -377,7 +310,7 @@ export default function FaqPage() {
               htmlFor="contact-message"
               className="block text-xs font-mono uppercase tracking-wider text-gray-300"
             >
-              Message
+              {t('faq.formMessage')}
             </label>
             <textarea
               id="contact-message"
@@ -385,21 +318,19 @@ export default function FaqPage() {
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write your review, bug report, or feedback (Demo only - do not include sensitive info)..."
+              placeholder={t('faq.formMessagePlaceholder')}
               className="w-full rounded-lg border border-white/15 bg-[#090B10] p-3.5 text-sm text-white placeholder:text-gray-500 focus:border-amber-400/60 focus:outline-none"
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-mono text-gray-400">
-              Demo form only · No data leaves your browser.
-            </span>
+            <span className="text-xs font-mono text-gray-400">{t('faq.formHint')}</span>
             <button
               type="submit"
               className="min-h-[46px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap"
             >
               <Send className="w-4 h-4" />
-              <span>Submit (Demo)</span>
+              <span>{t('faq.formSubmit')}</span>
             </button>
           </div>
         </form>
@@ -412,14 +343,14 @@ export default function FaqPage() {
           >
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{toast}</span>
+              <span>{t('faq.toast')}</span>
             </span>
             <button
               type="button"
-              onClick={() => setToast(null)}
+              onClick={() => setToast(false)}
               className="text-xs font-mono text-emerald-300 hover:text-white underline underline-offset-4 shrink-0"
             >
-              Dismiss
+              {t('btn.dismiss')}
             </button>
           </div>
         )}

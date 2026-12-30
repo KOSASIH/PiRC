@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -13,6 +15,7 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
+import { useLanguage } from '@/lib/language-context';
 
 const PROTOCOL_GROUPS = [
   { range: 'PiRC 1-10', focus: 'Core Banking & Pi Score', status: 'Frozen · Draft' },
@@ -70,16 +73,17 @@ const ROADMAP_PHASES = [
 ];
 
 export default function WhitepaperPage() {
+  const { t } = useLanguage();
   return (
     <div className="space-y-8 pb-6">
       {/* Top Banner */}
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value, No Promise of Profit</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <span className="text-xs font-mono text-gray-300">
-          GENESIS ETERNAL 1-50 · FROZEN
+          {t('safety.frozen')}
         </span>
       </section>
 
@@ -90,10 +94,10 @@ export default function WhitepaperPage() {
           <span>Official Architecture &amp; Protocol Specification Summary</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-bold text-white">
-          KOSASIH PiRC Whitepaper v1.0 - TESTNET ONLY
+          {t('wp.title')}
         </h1>
         <p className="text-sm text-gray-400">
-          Protocol Layer Documentation · 50 Protocols · 50 Contracts · 1 Frozen Genesis
+          {t('wp.subtitle')}
         </p>
       </section>
 
@@ -141,10 +145,10 @@ export default function WhitepaperPage() {
 
           <Link
             href="/pirc-protocols"
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2 text-xs font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2 text-xs font-semibold text-black hover:bg-amber-400 transition-colors shrink-0"
           >
-            <span>View Full PiRC 1-50</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{t('wp.viewFullPirc')}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
 
@@ -282,29 +286,29 @@ export default function WhitepaperPage() {
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link
             href="/"
-            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-gray-200 hover:border-amber-400/50 hover:text-white transition-colors whitespace-nowrap"
+            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-gray-200 hover:border-amber-400/50 hover:text-white transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span>{t('wp.backHome')}</span>
           </Link>
           <Link
             href="/audit"
-            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap"
+            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors"
           >
-            <span>View Audit Page</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{t('wp.viewAudit')}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
           <Link
             href="/faq"
-            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-400/45 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors whitespace-nowrap"
+            className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-amber-400/45 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-amber-300 hover:bg-amber-500/15 transition-colors"
           >
-            <span>Questions? Read the FAQ</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{t('wp.readFaq')}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
 
         <p className="border-t border-white/10 pt-4 text-xs text-gray-400 leading-relaxed">
-          Forked from PiNetwork/PiRC. Format follows the official PiRC standard. Proposals by KOSASIH are independent and not yet adopted by Pi Core Team.
+          {t('footer.attribution')}
         </p>
       </section>
     </div>

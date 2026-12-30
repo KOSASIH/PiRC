@@ -16,12 +16,12 @@ import {
   Trophy,
   X,
 } from 'lucide-react';
+import { useLanguage } from '@/lib/language-context';
 
 const MAX_DEMO_LOCK_POOL = 1000;
 const BASE_PI_SCORE = 842;
 const STORAGE_KEY = 'kosasih_pirc_demo_locks_v1';
 
-// Exact demo leaderboard scores above Rank #7 (You = 842)
 const OTHER_TOP_SCORES = [
   { rank: 1, handle: '@aurora_pi', score: 978 },
   { rank: 2, handle: '@kenji_builds', score: 951 },
@@ -34,9 +34,9 @@ const OTHER_TOP_SCORES = [
 const AMOUNT_CHIPS = [100, 250, 500];
 
 const DURATION_OPTIONS = [
-  { months: 3, boost: 10, label: '3 months' },
-  { months: 6, boost: 25, label: '6 months' },
-  { months: 12, boost: 50, label: '12 months' },
+  { months: 3, boost: 10, key: 'stk.dur3' },
+  { months: 6, boost: 25, key: 'stk.dur6' },
+  { months: 12, boost: 50, key: 'stk.dur12' },
 ] as const;
 
 interface DemoLock {
@@ -74,14 +74,15 @@ function computeProjectedRank(projectedScore: number): {
 }
 
 export default function StakingPage() {
+  const { lang, t } = useLanguage();
   const [locks, setLocks] = useState<DemoLock[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
   const [amountInput, setAmountInput] = useState<string>('250');
   const [selectedMonths, setSelectedMonths] = useState<number>(6);
-  const [formError, setFormError] = useState<string | null>(null);
+  const [formErrorKey, setFormErrorKey] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -136,28 +137,30 @@ export default function StakingPage() {
 
   const projectedRankSummary = useMemo(() => {
     if (rankProjection.passedRanks.length === 0) {
-      return `stays #7 (Rank #6 is ${OTHER_TOP_SCORES[5].score})`;
+      return lang === 'id'
+        ? `tetap #7 (Peringkat #6 adalah ${OTHER_TOP_SCORES[5].score})`
+        : `stays #7 (Rank #6 is ${OTHER_TOP_SCORES[5].score})`;
     }
     const sortedPassed = [...rankProjection.passedRanks].sort((a, b) => b - a);
-    const passedLabel = sortedPassed.map((r) => `#${r}`).join(' and ');
-    return `passes ${passedLabel} to rank #${rankProjection.rank}`;
-  }, [rankProjection]);
+    const passedLabel = sortedPassed
+      .map((r) => `#${r}`)
+      .join(lang === 'id' ? ' dan ' : ' and ');
+    return lang === 'id'
+      ? `melewati ${passedLabel} ke peringkat #${rankProjection.rank}`
+      : `passes ${passedLabel} to rank #${rankProjection.rank}`;
+  }, [rankProjection, lang]);
 
   const handleOpenConfirm = (e: React.FormEvent) => {
     e.preventDefault();
-    setFormError(null);
+    setFormErrorKey(null);
     const numeric = Number(amountInput);
     if (!Number.isFinite(numeric) || numeric <= 0) {
-      setFormError('Enter a valid demo Pi amount greater than 0.');
+      setFormErrorKey('stk.errInvalid');
       return;
     }
     const rounded = Math.floor(numeric);
-    if (rounded > MAX_DEMO_LOCK_POOL) {
-      setFormError('Not enough demo Pi available.');
-      return;
-    }
-    if (rounded > availableToLock) {
-      setFormError('Not enough demo Pi available.');
+    if (rounded > MAX_DEMO_LOCK_POOL || rounded > availableToLock) {
+      setFormErrorKey('stk.errNotEnough');
       return;
     }
     setAmountInput(String(rounded));
@@ -168,7 +171,7 @@ export default function StakingPage() {
     const amount = Math.floor(Number(amountInput));
     if (!Number.isFinite(amount) || amount <= 0 || amount > availableToLock) {
       setConfirmOpen(false);
-      setFormError('Not enough demo Pi available.');
+      setFormErrorKey('stk.errNotEnough');
       return;
     }
 
@@ -185,15 +188,15 @@ export default function StakingPage() {
 
     setLocks((prev) => [newLock, ...prev]);
     setConfirmOpen(false);
-    setFormError(null);
-    setToast(
-      `Demo lock created: ${amount.toLocaleString('en-US')} Pi for ${selectedDuration.months} months (+${selectedDuration.boost} Pi Score simulation boost). No real Pi moved.`
+    setFormErrorKey(null);
+    setToastMsg(
+      `${amount.toLocaleString('en-US')} Pi · ${t(selectedDuration.key)} (+${selectedDuration.boost} Pi Score). ${t('stk.toastCreatedSuffix')}`
     );
   };
 
   const handleCancelLock = (id: string) => {
     setLocks((prev) => prev.filter((item) => item.id !== id));
-    setToast('Demo lock cancelled. No real Pi was involved.');
+    setToastMsg(t('stk.toastCancelled'));
   };
 
   return (
@@ -202,10 +205,10 @@ export default function StakingPage() {
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <span className="rounded border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-mono font-bold text-amber-200">
-          SIMULATION ONLY
+          {t('badge.simulation')}
         </span>
       </section>
 
@@ -214,30 +217,26 @@ export default function StakingPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
             <Lock className="w-4 h-4" />
-            <span>PiRC Staking Proposal · Reputation Simulation</span>
+            <span>{t('stk.eyebrow')}</span>
           </div>
           <span className="rounded border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 text-[11px] font-mono font-semibold text-amber-300">
-            SIMULATION ONLY
+            {t('badge.simulation')}
           </span>
         </div>
 
         <h1 className="text-2xl sm:text-4xl font-bold text-white">
-          Lock Pi, Boost Pi Score (Demo)
+          {t('stk.title')}
         </h1>
-        <p className="text-sm sm:text-base text-gray-300">
-          Simulated staking on testnet. No real Pi moves. No yield. No profit.
-        </p>
+        <p className="text-sm sm:text-base text-gray-300">{t('stk.subtitle')}</p>
 
         <div className="rounded-lg border border-amber-400/35 bg-[#090B10] p-4 flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
-          <p className="text-sm text-gray-200 leading-relaxed">
-            Locking in this demo earns no Pi, no interest, and no rewards. It only shows how a Pi Score boost could work under the PiRC staking proposal.
-          </p>
+          <p className="text-sm text-gray-200 leading-relaxed">{t('stk.honesty')}</p>
         </div>
       </section>
 
       {/* Toast Feedback */}
-      {toast && (
+      {toastMsg && (
         <div
           role="status"
           aria-live="polite"
@@ -245,14 +244,14 @@ export default function StakingPage() {
         >
           <span className="inline-flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>{toast}</span>
+            <span>{toastMsg}</span>
           </span>
           <button
             type="button"
-            onClick={() => setToast(null)}
+            onClick={() => setToastMsg(null)}
             className="text-xs font-mono text-emerald-300 hover:text-white underline underline-offset-4 shrink-0"
           >
-            Dismiss
+            {t('btn.dismiss')}
           </button>
         </div>
       )}
@@ -260,39 +259,38 @@ export default function StakingPage() {
       {/* Demo Wallet Card */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="rounded-xl border border-white/10 bg-[#11151E] p-5 space-y-1">
-          <div className="text-xs text-gray-400">Available to lock (demo)</div>
+          <div className="text-xs text-gray-400">{t('stk.availableLabel')}</div>
           <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-white">
             {availableToLock.toLocaleString('en-US')} Pi
           </div>
-          <div className="text-[11px] font-mono text-gray-400">Pool cap: 1,000 Pi</div>
+          <div className="text-[11px] font-mono text-gray-400">{t('stk.poolCap')}</div>
         </div>
 
         <div className="rounded-xl border border-amber-400/35 bg-[#11151E] p-5 space-y-1">
-          <div className="text-xs text-gray-400">Currently locked (demo)</div>
+          <div className="text-xs text-gray-400">{t('stk.lockedLabel')}</div>
           <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-amber-300">
             {totalLocked.toLocaleString('en-US')} Pi
           </div>
           <div className="text-[11px] font-mono text-gray-400">
-            {locks.length} active {locks.length === 1 ? 'lock' : 'locks'}
+            {locks.length}{' '}
+            {locks.length === 1 ? t('stk.activeLockSingle') : t('stk.activeLocksCount')}
           </div>
         </div>
 
         <div className="rounded-xl border border-white/10 bg-[#11151E] p-5 space-y-1">
-          <div className="text-xs text-gray-400">Your Pi Score</div>
+          <div className="text-xs text-gray-400">{t('stk.scoreLabel')}</div>
           <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-emerald-300">
             842/1000
           </div>
-          <div className="text-[11px] font-mono text-gray-400">Rank #7 · Demo Pioneer</div>
+          <div className="text-[11px] font-mono text-gray-400">{t('stk.scoreSub')}</div>
         </div>
       </section>
 
       {/* Lock Form + Live Preview */}
       <section className="rounded-xl border border-white/10 bg-[#11151E] p-6 space-y-6">
         <div className="border-b border-white/10 pb-3">
-          <h2 className="text-xl font-bold text-white">Simulate a Demo Lock</h2>
-          <p className="mt-1 text-xs font-mono text-gray-400">
-            Select amount and lock duration to preview a reputation-only Pi Score boost.
-          </p>
+          <h2 className="text-xl font-bold text-white">{t('stk.formTitle')}</h2>
+          <p className="mt-1 text-xs font-mono text-gray-400">{t('stk.formSub')}</p>
         </div>
 
         <form onSubmit={handleOpenConfirm} className="space-y-6">
@@ -302,7 +300,7 @@ export default function StakingPage() {
               htmlFor="lock-amount-input"
               className="block text-xs font-mono uppercase tracking-wider text-gray-300"
             >
-              Amount (max 1,000 Pi demo)
+              {t('stk.amountLabel')}
             </label>
             <div className="flex flex-wrap items-center gap-2.5">
               {AMOUNT_CHIPS.map((chip) => {
@@ -313,7 +311,7 @@ export default function StakingPage() {
                     type="button"
                     onClick={() => {
                       setAmountInput(String(chip));
-                      setFormError(null);
+                      setFormErrorKey(null);
                     }}
                     className={`min-h-[44px] rounded-lg border px-4 py-2 text-sm font-mono font-semibold whitespace-nowrap transition-colors ${
                       isSelected
@@ -335,9 +333,9 @@ export default function StakingPage() {
               value={amountInput}
               onChange={(e) => {
                 setAmountInput(e.target.value);
-                setFormError(null);
+                setFormErrorKey(null);
               }}
-              placeholder="Custom amount (1 - 1,000 Pi)"
+              placeholder={t('stk.customPlaceholder')}
               className="w-full sm:max-w-xs min-h-[46px] rounded-lg border border-white/15 bg-[#090B10] px-3.5 text-sm font-mono text-white placeholder:text-gray-500 focus:border-amber-400/60 focus:outline-none"
             />
           </div>
@@ -345,7 +343,7 @@ export default function StakingPage() {
           {/* Duration Choices */}
           <div className="space-y-3">
             <div className="text-xs font-mono uppercase tracking-wider text-gray-300">
-              Lock Duration
+              {t('stk.durationLabel')}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {DURATION_OPTIONS.map((opt) => {
@@ -362,7 +360,7 @@ export default function StakingPage() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-base font-bold text-white">{opt.label}</span>
+                      <span className="text-base font-bold text-white">{t(opt.key)}</span>
                       <Clock
                         className={`w-4 h-4 shrink-0 ${
                           active ? 'text-amber-300' : 'text-gray-500'
@@ -370,69 +368,64 @@ export default function StakingPage() {
                       />
                     </div>
                     <div className="text-xs font-mono font-semibold text-amber-300">
-                      Pi Score boost +{opt.boost}
+                      {t('stk.boostPrefix')}
+                      {opt.boost}
                     </div>
                   </button>
                 );
               })}
             </div>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Boost applies only while locked in this simulation. Maximum Pi Score is 1000. Boost is reputation only, it has no monetary value.
-            </p>
+            <p className="text-xs text-gray-400 leading-relaxed">{t('stk.boostRules')}</p>
           </div>
 
           {/* Live Preview */}
           <div className="rounded-xl border border-amber-400/40 bg-gradient-to-br from-[#1B1508] via-[#11151E] to-[#090B10] p-5 space-y-2.5">
             <div className="text-xs font-mono uppercase tracking-wider text-amber-300">
-              Live Preview (Simulation)
+              {t('stk.previewTitle')}
             </div>
             <p className="text-sm sm:text-base text-white font-medium">
-              You lock{' '}
+              {t('stk.previewYouLock')}{' '}
               <strong className="font-mono text-amber-300">
                 {validPreviewAmount.toLocaleString('en-US')} Pi
               </strong>{' '}
-              for{' '}
+              {t('stk.previewFor')}{' '}
               <strong className="font-mono text-amber-300">
-                {selectedDuration.months} months
+                {selectedDuration.months} {t('stk.previewMonths')}
               </strong>
               .
             </p>
             <p className="text-sm text-gray-200 font-mono tabular-nums">
               Pi Score 842 →{' '}
               <strong className="text-emerald-300">{projectedScore}</strong> (842 +{' '}
-              {selectedDuration.boost}, capped at 1000).
+              {selectedDuration.boost}, max 1000).
             </p>
             <p className="text-sm text-gray-200">
-              Projected rank on demo leaderboard:{' '}
+              {t('stk.previewRankLabel')}{' '}
               <strong className="text-amber-300 font-mono">
                 {projectedRankSummary}
               </strong>
               .
             </p>
-            <p className="text-xs font-mono text-gray-400 pt-1">
-              Reference demo scores: Rank #6 is 855, Rank #5 is 887.
-            </p>
+            <p className="text-xs font-mono text-gray-400 pt-1">{t('stk.previewRef')}</p>
           </div>
 
-          {formError && (
+          {formErrorKey && (
             <div
               role="alert"
               className="rounded-lg border border-red-500/50 bg-red-500/15 px-4 py-3 text-sm font-medium text-red-200"
             >
-              {formError}
+              {t(formErrorKey)}
             </div>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-mono text-gray-400">
-              Stored locally in your browser · Demo data only
-            </span>
+            <span className="text-xs font-mono text-gray-400">{t('stk.storageHint')}</span>
             <button
               type="submit"
               className="min-h-[48px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-6 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors whitespace-nowrap"
             >
               <Lock className="w-4 h-4" />
-              <span>Lock in Demo</span>
+              <span>{t('stk.lockButton')}</span>
             </button>
           </div>
         </form>
@@ -441,18 +434,14 @@ export default function StakingPage() {
       {/* Active Demo Locks List */}
       <section className="rounded-xl border border-white/10 bg-[#11151E] p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-          <h2 className="text-xl font-bold text-white">Active Demo Locks</h2>
-          <span className="text-xs font-mono text-gray-400">
-            Persisted in localStorage (Demo)
-          </span>
+          <h2 className="text-xl font-bold text-white">{t('stk.activeTitle')}</h2>
+          <span className="text-xs font-mono text-gray-400">{t('stk.activeSub')}</span>
         </div>
 
         {locks.length === 0 ? (
           <div className="rounded-lg border border-white/10 bg-[#090B10] p-8 text-center space-y-2">
             <Lock className="w-6 h-6 text-amber-300 mx-auto" />
-            <p className="text-sm sm:text-base text-gray-300">
-              No active demo locks yet. Try locking 250 Pi for 6 months.
-            </p>
+            <p className="text-sm sm:text-base text-gray-300">{t('stk.empty')}</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -468,23 +457,23 @@ export default function StakingPage() {
                         {lock.amount.toLocaleString('en-US')} Pi
                       </span>
                       <span className="text-xs font-mono text-gray-400">
-                        · {lock.months} months
+                        · {lock.months} {t('stk.previewMonths')}
                       </span>
                       <span className="rounded border border-emerald-400/50 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-mono font-bold text-emerald-300">
-                        ACTIVE (DEMO)
+                        {t('stk.statusBadge')}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-gray-300">
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-amber-300" />
-                        Start: {lock.startDate}
+                        {t('stk.startLabel')} {lock.startDate}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                        Unlock: {lock.unlockDate}
+                        {t('stk.unlockLabel')} {lock.unlockDate}
                       </span>
                       <span className="text-amber-300 font-semibold">
-                        Boost: +{lock.boost} Pi Score
+                        {t('stk.boostLabel')} +{lock.boost} Pi Score
                       </span>
                     </div>
                   </div>
@@ -495,13 +484,13 @@ export default function StakingPage() {
                     className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-200 hover:bg-red-500/20 transition-colors whitespace-nowrap shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                    <span>Cancel Demo Lock</span>
+                    <span>{t('stk.cancelLock')}</span>
                   </button>
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-[11px] font-mono text-gray-400">
-                    <span>Lock Progress (Demo)</span>
+                    <span>{t('stk.progressLabel')}</span>
                     <span>0%</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
@@ -519,35 +508,27 @@ export default function StakingPage() {
         <div className="border-b border-white/10 pb-3">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
             <BookOpen className="w-4 h-4" />
-            <span>PiRC Staking Proposal</span>
+            <span>{t('stk.eyebrow')}</span>
           </div>
-          <h2 className="mt-1 text-xl font-bold text-white">How It Works</h2>
+          <h2 className="mt-1 text-xl font-bold text-white">{t('stk.howTitle')}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-1.5">
-            <div className="text-xs font-mono font-bold text-amber-300">Step 1</div>
-            <p className="text-sm text-white font-medium">
-              Choose amount and duration.
-            </p>
+            <div className="text-xs font-mono font-bold text-amber-300">1</div>
+            <p className="text-sm text-white font-medium">{t('stk.step1')}</p>
           </div>
           <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-1.5">
-            <div className="text-xs font-mono font-bold text-amber-300">Step 2</div>
-            <p className="text-sm text-white font-medium">
-              Pi Score boost applies in the simulation.
-            </p>
+            <div className="text-xs font-mono font-bold text-amber-300">2</div>
+            <p className="text-sm text-white font-medium">{t('stk.step2')}</p>
           </div>
           <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-1.5">
-            <div className="text-xs font-mono font-bold text-amber-300">Step 3</div>
-            <p className="text-sm text-white font-medium">
-              At unlock, boost ends. Nothing is paid out, because nothing real was locked.
-            </p>
+            <div className="text-xs font-mono font-bold text-amber-300">3</div>
+            <p className="text-sm text-white font-medium">{t('stk.step3')}</p>
           </div>
         </div>
 
-        <p className="text-xs font-mono text-gray-400">
-          Mechanics are a PiRC proposal, open for review on GitHub. Not an official Pi feature.
-        </p>
+        <p className="text-xs font-mono text-gray-400">{t('stk.howNote')}</p>
 
         <div className="flex flex-wrap items-center gap-3 pt-1 border-t border-white/10">
           <Link
@@ -555,7 +536,7 @@ export default function StakingPage() {
             className="min-h-[46px] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-gray-200 hover:border-amber-400/50 hover:text-white transition-colors"
           >
             <HelpCircle className="w-4 h-4 shrink-0" />
-            <span>Read the FAQ</span>
+            <span>{t('stk.readFaq')}</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
           <Link
@@ -563,7 +544,7 @@ export default function StakingPage() {
             className="min-h-[46px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors"
           >
             <Trophy className="w-4 h-4 shrink-0" />
-            <span>View Leaderboard</span>
+            <span>{t('stk.viewLeaderboard')}</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
@@ -585,19 +566,19 @@ export default function StakingPage() {
             <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
               <div>
                 <div className="text-[11px] font-mono text-amber-300">
-                  SIMULATION ONLY
+                  {t('badge.simulation')}
                 </div>
                 <h2
                   id="demo-lock-modal-title"
                   className="text-lg font-bold text-white mt-0.5"
                 >
-                  Confirm Demo Lock
+                  {t('stk.modalTitle')}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
-                aria-label="Close confirmation modal"
+                aria-label={t('btn.close')}
                 className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#090B10] text-gray-300 hover:text-white"
               >
                 <X className="w-4 h-4" />
@@ -606,43 +587,41 @@ export default function StakingPage() {
 
             <div className="space-y-2.5 rounded-lg border border-white/10 bg-[#090B10] p-4 text-sm font-mono">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-gray-400">Amount</span>
+                <span className="text-gray-400">{t('stk.modalAmount')}</span>
                 <span className="text-white font-bold">
                   {validPreviewAmount.toLocaleString('en-US')} Pi
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-gray-400">Duration</span>
+                <span className="text-gray-400">{t('stk.modalDuration')}</span>
                 <span className="text-white font-bold">
-                  {selectedDuration.months} months
+                  {t(selectedDuration.key)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-gray-400">Pi Score boost</span>
+                <span className="text-gray-400">{t('stk.modalBoost')}</span>
                 <span className="text-amber-300 font-bold">
-                  +{selectedDuration.boost} (to {projectedScore}/1000)
+                  +{selectedDuration.boost} ({projectedScore}/1000)
                 </span>
               </div>
             </div>
 
-            <p className="text-sm text-amber-200 font-medium">
-              This is a simulation. No real Pi will move.
-            </p>
+            <p className="text-sm text-amber-200 font-medium">{t('stk.simNotice')}</p>
 
-            <div className="flex items-center justify-end gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
                 className="min-h-[44px] rounded-lg border border-white/15 bg-[#090B10] px-4 py-2 text-sm font-semibold text-gray-200 hover:text-white"
               >
-                Cancel
+                {t('btn.cancel')}
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDemoLock}
                 className="min-h-[44px] rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-black hover:bg-amber-400"
               >
-                Confirm Demo Lock
+                {t('stk.modalTitle')}
               </button>
             </div>
           </div>

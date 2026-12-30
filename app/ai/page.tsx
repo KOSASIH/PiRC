@@ -14,6 +14,7 @@ import {
   User,
 } from 'lucide-react';
 import { useEcosystem } from '@/lib/ecosystem-context';
+import { useLanguage } from '@/lib/language-context';
 
 const AGENT_ACCURACY: Record<string, string> = {
   trading: '97.4%',
@@ -50,6 +51,7 @@ function getLocalAiDemoReply(rawInput: string): string {
 }
 
 export default function AiPage() {
+  const { t } = useLanguage();
   const {
     agents,
     aiBrainOnline,
@@ -104,10 +106,10 @@ export default function AiPage() {
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <span className="text-xs font-mono text-gray-300">
-          GENESIS ETERNAL 1-50 · FROZEN
+          {t('safety.frozen')}
         </span>
       </section>
 

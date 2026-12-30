@@ -4,11 +4,13 @@ import React from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { Home, Wallet, Building2, BrainCircuit, UserCheck } from 'lucide-react';
 import { useEcosystem } from '@/lib/ecosystem-context';
+import { useLanguage } from '@/lib/language-context';
 
 export function MobileBottomNav() {
   const router = useRouter();
   const pathname = usePathname();
   const { setActiveTab } = useEcosystem();
+  const { t } = useLanguage();
 
   const navigateTab = (tab: string, route = '/') => {
     setActiveTab(tab);
@@ -27,7 +29,7 @@ export function MobileBottomNav() {
         className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-2 text-xs text-gray-300 hover:text-amber-400"
       >
         <Home className="w-4 h-4" />
-        <span>Home</span>
+        <span>{t('bottom.home')}</span>
       </button>
       <button
         onClick={() => router.push('/wallet')}
@@ -36,7 +38,7 @@ export function MobileBottomNav() {
         }`}
       >
         <Wallet className="w-4 h-4" />
-        <span>Wallet</span>
+        <span>{t('bottom.wallet')}</span>
       </button>
       <button
         onClick={() => router.push('/rwa')}
@@ -45,7 +47,7 @@ export function MobileBottomNav() {
         }`}
       >
         <Building2 className="w-4 h-4" />
-        <span>RWA</span>
+        <span>{t('bottom.rwa')}</span>
       </button>
       <button
         onClick={() => router.push('/ai')}
@@ -56,7 +58,7 @@ export function MobileBottomNav() {
         }`}
       >
         <BrainCircuit className="w-4 h-4" />
-        <span>AI</span>
+        <span>{t('bottom.ai')}</span>
       </button>
       <button
         onClick={() => router.push('/profile')}
@@ -65,7 +67,7 @@ export function MobileBottomNav() {
         }`}
       >
         <UserCheck className="w-4 h-4" />
-        <span>Profile</span>
+        <span>{t('bottom.profile')}</span>
       </button>
     </nav>
   );

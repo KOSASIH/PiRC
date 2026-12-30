@@ -12,6 +12,7 @@ import {
   Search,
   Trophy,
 } from 'lucide-react';
+import { useLanguage } from '@/lib/language-context';
 
 type TierFilter = 'All' | 'Excellent' | 'Good';
 
@@ -41,13 +42,6 @@ const DEMO_PIONEERS: DemoPioneer[] = [
 
 const TIER_FILTERS: TierFilter[] = ['All', 'Excellent', 'Good'];
 
-const SCORE_WEIGHTS = [
-  { label: 'Transaction History', weight: '30%' },
-  { label: 'Staking History', weight: '25%' },
-  { label: 'Loan Repayment', weight: '25%' },
-  { label: 'Community Contribution', weight: '20%' },
-];
-
 function TierBadge({ tier }: { tier: 'Excellent' | 'Good' }) {
   return (
     <span
@@ -63,6 +57,7 @@ function TierBadge({ tier }: { tier: 'Excellent' | 'Good' }) {
 }
 
 export default function LeaderboardPage() {
+  const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [tierFilter, setTierFilter] = useState<TierFilter>('All');
 
@@ -70,6 +65,13 @@ export default function LeaderboardPage() {
   const rank1 = topThree[0];
   const rank2 = topThree[1];
   const rank3 = topThree[2];
+
+  const scoreWeights = [
+    { label: t('lb.weightTx'), weight: '30%' },
+    { label: t('lb.weightStaking'), weight: '25%' },
+    { label: t('lb.weightLoan'), weight: '25%' },
+    { label: t('lb.weightCommunity'), weight: '20%' },
+  ];
 
   const filteredPioneers = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -85,7 +87,6 @@ export default function LeaderboardPage() {
 
   const youEntry = DEMO_PIONEERS[6];
   const rankSixEntry = DEMO_PIONEERS[5];
-  const pointsToPass = rankSixEntry.score - youEntry.score; // 13
   const progressPct = Math.round((youEntry.score / rankSixEntry.score) * 100);
 
   return (
@@ -94,10 +95,10 @@ export default function LeaderboardPage() {
       <section className="rounded-xl border border-amber-400/40 bg-[#17130A] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-300">
           <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>TESTNET ONLY - No Real Pi, No Real Value</span>
+          <span>{t('safety.banner')}</span>
         </div>
         <span className="rounded border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-mono font-bold text-amber-200">
-          FICTIONAL DEMO DATA
+          {t('badge.fictional')}
         </span>
       </section>
 
@@ -106,17 +107,17 @@ export default function LeaderboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
             <Trophy className="w-4 h-4" />
-            <span>PiRC Identity Standard · Simulated Ranking</span>
+            <span>{t('lb.eyebrow')}</span>
           </div>
           <span className="rounded border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 text-[11px] font-mono font-semibold text-amber-300">
-            FICTIONAL DEMO DATA
+            {t('badge.fictional')}
           </span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-bold text-white">
-          Pi Score Leaderboard
+          {t('lb.title')}
         </h1>
         <p className="text-sm sm:text-base text-gray-300">
-          Demo ranking of fictional Pioneers. Testnet only, no rewards, no monetary value.
+          {t('lb.subtitle')}
         </p>
       </section>
 
@@ -126,19 +127,20 @@ export default function LeaderboardPage() {
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded bg-amber-500 px-2 py-0.5 text-[11px] font-mono font-bold text-black">
-                YOU
+                {t('lb.youTag')}
               </span>
               <h2 className="text-lg sm:text-xl font-bold text-white">
-                You (Demo Pioneer)
+                {t('lb.youHandle')}
               </h2>
               <TierBadge tier="Excellent" />
             </div>
             <div className="text-sm text-gray-300">
-              Rank <strong className="text-white">#7</strong> of 10 demo Pioneers · Tier:{' '}
+              {t('lb.rankLinePrefix')} <strong className="text-white">#7</strong>{' '}
+              {t('lb.rankLineMid')}{' '}
               <strong className="text-amber-300">Excellent (801-1000)</strong>
             </div>
             <p className="text-xs font-mono text-gray-400">
-              Your score is simulated in this testnet demo.
+              {t('lb.yourScoreNote')}
             </p>
           </div>
 
@@ -153,11 +155,9 @@ export default function LeaderboardPage() {
         <div className="space-y-1.5 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
             <span className="text-amber-200 font-semibold">
-              {pointsToPass} points to pass Rank #6
+              {t('lb.pointsToPass')}
             </span>
-            <span className="text-gray-400 tabular-nums">
-              842 / 855
-            </span>
+            <span className="text-gray-400 tabular-nums">842 / 855</span>
           </div>
           <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
             <div
@@ -172,7 +172,7 @@ export default function LeaderboardPage() {
             href="/staking"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4"
           >
-            <span>Boost your score in the staking demo</span>
+            <span>{t('lb.boostLink')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -181,17 +181,17 @@ export default function LeaderboardPage() {
       {/* Top 3 Podium */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-bold text-white">Top 3 Podium</h2>
-          <span className="text-xs font-mono text-gray-400">Fictional Demo Entries</span>
+          <h2 className="text-xl font-bold text-white">{t('lb.podiumTitle')}</h2>
+          <span className="text-xs font-mono text-gray-400">{t('lb.podiumSub')}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-          {/* Rank 2 - Silver (left on desktop) */}
+          {/* Rank 2 - Silver */}
           <div className="md:order-1 md:min-h-[205px] rounded-xl border border-slate-300/35 bg-[#11151E] p-5 flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-sm font-mono font-bold text-slate-200">
                 <Medal className="w-5 h-5 text-slate-300" />
-                Rank #2
+                #2
               </span>
               <TierBadge tier={rank2.tier} />
             </div>
@@ -207,12 +207,12 @@ export default function LeaderboardPage() {
             </div>
           </div>
 
-          {/* Rank 1 - Gold (middle and taller on desktop) */}
+          {/* Rank 1 - Gold */}
           <div className="order-first md:order-2 md:min-h-[245px] rounded-xl border border-amber-400/60 bg-gradient-to-b from-[#231A09] via-[#15151E] to-[#11151E] p-6 flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-sm font-mono font-bold text-amber-300">
                 <Medal className="w-6 h-6 text-amber-400" />
-                Rank #1
+                #1
               </span>
               <TierBadge tier={rank1.tier} />
             </div>
@@ -228,12 +228,12 @@ export default function LeaderboardPage() {
             </div>
           </div>
 
-          {/* Rank 3 - Bronze (right on desktop) */}
+          {/* Rank 3 - Bronze */}
           <div className="md:order-3 md:min-h-[190px] rounded-xl border border-amber-700/50 bg-[#11151E] p-5 flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-sm font-mono font-bold text-amber-600">
                 <Medal className="w-5 h-5 text-amber-600" />
-                Rank #3
+                #3
               </span>
               <TierBadge tier={rank3.tier} />
             </div>
@@ -251,14 +251,12 @@ export default function LeaderboardPage() {
         </div>
       </section>
 
-      {/* Filters + Full Ranking Table (Stacked Mobile Friendly) */}
+      {/* Filters + Full Ranking Table */}
       <section className="rounded-xl border border-white/10 bg-[#11151E] p-5 sm:p-6 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div className="space-y-0.5">
-            <h2 className="text-xl font-bold text-white">Full Rankings (1–10)</h2>
-            <p className="text-xs font-mono text-gray-400">
-              FICTIONAL DEMO DATA · No rewards, no airdrops, no monetary value
-            </p>
+            <h2 className="text-xl font-bold text-white">{t('lb.fullTitle')}</h2>
+            <p className="text-xs font-mono text-gray-400">{t('lb.fullSub')}</p>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -268,13 +266,13 @@ export default function LeaderboardPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search handle or country..."
-                aria-label="Search demo Pioneers by handle or country"
+                placeholder={t('lb.searchPlaceholder')}
+                aria-label={t('lb.searchPlaceholder')}
                 className="w-full min-h-[42px] rounded-lg border border-white/15 bg-[#090B10] pl-9 pr-3 text-sm text-white placeholder:text-gray-500 focus:border-amber-400/60 focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {TIER_FILTERS.map((tf) => (
                 <button
                   key={tf}
@@ -286,7 +284,7 @@ export default function LeaderboardPage() {
                       : 'border-white/10 bg-[#090B10] text-gray-300 hover:border-amber-400/40 hover:text-white'
                   }`}
                 >
-                  {tf}
+                  {tf === 'All' ? t('lb.filterAll') : tf}
                 </button>
               ))}
             </div>
@@ -295,16 +293,16 @@ export default function LeaderboardPage() {
 
         {/* Desktop Column Labels */}
         <div className="hidden md:grid md:grid-cols-12 gap-3 px-4 text-[11px] font-mono uppercase tracking-wider text-gray-400">
-          <div className="col-span-1">Rank</div>
-          <div className="col-span-4">Pioneer</div>
-          <div className="col-span-2">Country</div>
-          <div className="col-span-2">Tier</div>
-          <div className="col-span-3 text-right">Pi Score / 1000</div>
+          <div className="col-span-1">{t('lb.colRank')}</div>
+          <div className="col-span-4">{t('lb.colPioneer')}</div>
+          <div className="col-span-2">{t('lb.colCountry')}</div>
+          <div className="col-span-2">{t('lb.colTier')}</div>
+          <div className="col-span-3 text-right">{t('lb.colScore')}</div>
         </div>
 
         {filteredPioneers.length === 0 ? (
           <div className="rounded-lg border border-white/10 bg-[#090B10] p-8 text-center text-sm text-gray-300">
-            No demo Pioneer matches. Try another keyword.
+            {t('lb.empty')}
           </div>
         ) : (
           <div className="space-y-2.5">
@@ -346,7 +344,7 @@ export default function LeaderboardPage() {
                       </span>
                       {p.isYou && (
                         <span className="rounded bg-amber-500 px-1.5 py-0.5 text-[10px] font-mono font-bold text-black shrink-0">
-                          YOU
+                          {t('lb.youTag')}
                         </span>
                       )}
                     </div>
@@ -354,7 +352,9 @@ export default function LeaderboardPage() {
 
                   {/* Country */}
                   <div className="md:col-span-2 flex items-center justify-between md:justify-start gap-2 text-xs sm:text-sm text-gray-300">
-                    <span className="md:hidden text-xs font-mono text-gray-500">Country</span>
+                    <span className="md:hidden text-xs font-mono text-gray-500">
+                      {t('lb.colCountry')}
+                    </span>
                     <span className="truncate">
                       {p.flag} {p.country}
                     </span>
@@ -362,14 +362,16 @@ export default function LeaderboardPage() {
 
                   {/* Tier */}
                   <div className="md:col-span-2 flex items-center justify-between md:justify-start gap-2">
-                    <span className="md:hidden text-xs font-mono text-gray-500">Tier</span>
+                    <span className="md:hidden text-xs font-mono text-gray-500">
+                      {t('lb.colTier')}
+                    </span>
                     <TierBadge tier={p.tier} />
                   </div>
 
                   {/* Score + Relative Bar */}
                   <div className="md:col-span-3 space-y-1.5">
                     <div className="flex items-center justify-between md:justify-end gap-2 font-mono tabular-nums">
-                      <span className="md:hidden text-xs text-gray-500">Score</span>
+                      <span className="md:hidden text-xs text-gray-500">Pi Score</span>
                       <span className="text-sm font-bold text-white">
                         {p.score}
                         <span className="text-xs text-gray-400 font-normal"> / 1000</span>
@@ -396,13 +398,13 @@ export default function LeaderboardPage() {
         <div className="border-b border-white/10 pb-3">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
             <Award className="w-4 h-4" />
-            <span>PiRC Identity Standard Proposal</span>
+            <span>{t('lb.howSub')}</span>
           </div>
-          <h2 className="mt-1 text-xl font-bold text-white">How Pi Score Works</h2>
+          <h2 className="mt-1 text-xl font-bold text-white">{t('lb.howTitle')}</h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {SCORE_WEIGHTS.map((item) => (
+          {scoreWeights.map((item) => (
             <div
               key={item.label}
               className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-1.5"
@@ -415,9 +417,7 @@ export default function LeaderboardPage() {
           ))}
         </div>
 
-        <p className="text-xs font-mono text-gray-400">
-          Weights are a PiRC proposal, open for review on GitHub. Not an official Pi metric.
-        </p>
+        <p className="text-xs font-mono text-gray-400">{t('lb.weightsNote')}</p>
 
         <div className="flex flex-wrap items-center gap-3 pt-1 border-t border-white/10">
           <Link
@@ -425,7 +425,7 @@ export default function LeaderboardPage() {
             className="min-h-[46px] inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 transition-colors"
           >
             <HelpCircle className="w-4 h-4 shrink-0" />
-            <span>How is Pi Score calculated? Read the FAQ</span>
+            <span>{t('lb.faqLink')}</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
           <Link
@@ -433,7 +433,7 @@ export default function LeaderboardPage() {
             className="min-h-[46px] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#090B10] px-5 py-2.5 text-sm font-semibold text-gray-200 hover:border-amber-400/50 hover:text-white transition-colors"
           >
             <BookOpen className="w-4 h-4 shrink-0" />
-            <span>Read the Whitepaper</span>
+            <span>{t('lb.whitepaperLink')}</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
